@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apify Remote MCP Servers — SEO, Accessibility, Docs, OpenAPI &amp; Security Audits</title>
+  <meta name="description" content="Connect AI coding agents to 5 production Remote Streamable HTTP MCP Servers hosted on Apify: Website Speed & WCAG Auditor, Docs & llms.txt Fetcher, OpenAPI Contract Extractor, HTTP Security Headers & TLS Auditor, and Robots/Sitemap SEO Auditor." />
+  <link rel="canonical" href="https://drix93.github.io/apify-mcp-servers/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Apify Remote MCP Servers by drixxpik" />
+  <meta property="og:description" content="Zero-setup Streamable HTTP MCP endpoints and Apify Batch Actors for AI agents, DevSecOps, APIs, and technical SEO." />
+  <meta property="og:url" content="https://drix93.github.io/apify-mcp-servers/" />
+  <meta property="og:image" content="https://drix93.github.io/apify-mcp-servers/assets/web-audit-mcp.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Apify Remote MCP Servers by drixxpik", "description": "Remote Streamable HTTP MCP Servers for Web Performance, WCAG/AODA Accessibility, Developer Docs & llms.txt, OpenAPI Contracts, HTTP Security Headers & TLS, and Technical SEO.", "url": "https://drix93.github.io/apify-mcp-servers/", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareApplication", "name": "Website Speed, SEO & WCAG/AODA Auditor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Remote Streamable HTTP MCP)", "url": "https://apify.com/drixxpik/web-audit-mcp", "description": "Sub-second HTTP performance, technical SEO, and WCAG 2.1/2.2 & AODA accessibility auditing with 0-100 category scores, SSRF protection, and top-3 plain-English fixes."}}, {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareApplication", "name": "Developer Docs & llms.txt Context Fetcher", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Remote Streamable HTTP MCP)", "url": "https://apify.com/drixxpik/docs-to-llm-mcp", "description": "Strips navbars, sidebars, and cookie banners from docs HTML into token-counted Markdown with preserved code fences, /llms.txt discovery, and /sitemap.xml keyword ranking."}}, {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareApplication", "name": "OpenAPI, Swagger & API Contract Extractor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Remote Streamable HTTP MCP)", "url": "https://apify.com/drixxpik/api-schema-mcp", "description": "Discovers OpenAPI 3.x & Swagger 2.0 specs (JSON/YAML), keyword-searches endpoints, resolves nested/circular $refs safely, and emits ready-to-run curl & fetch snippets."}}, {"@type": "ListItem", "position": 4, "item": {"@type": "SoftwareApplication", "name": "HTTP Security Headers, CSP & TLS Auditor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Remote Streamable HTTP MCP)", "url": "https://apify.com/drixxpik/security-headers-mcp", "description": "Scores HSTS, Content-Security-Policy, CORS wildcards, Set-Cookie flags, live TLS certificate expiration, SPF/DMARC DNS records, and security.txt with A+ to F grades."}}, {"@type": "ListItem", "position": 5, "item": {"@type": "SoftwareApplication", "name": "Robots.txt, Sitemap & Redirect SEO Auditor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (Remote Streamable HTTP MCP)", "url": "https://apify.com/drixxpik/robots-sitemap-seo-mcp", "description": "Evaluates robots.txt permissions across GPTBot, ClaudeBot & Googlebot, traces full 3xx redirect chains with canonical/noindex checks, and audits XML sitemaps."}}]}</script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-alt: #16233b;
+      --border: #263654;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --teal: #2dd4bf;
+      --code-bg: #070c17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #04101f;
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; border-radius: 6px; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    header.hero {
+      padding: 3.5rem 0 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 1.5rem;
+    }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #061325; }
+    .btn.primary:hover { background: #7dd3fc; }
+    .btn.secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    .btn.secondary:hover { border-color: var(--accent); }
+    .btn.ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    .btn.ghost:hover { color: var(--text); border-color: var(--muted); }
+    main { padding: 2.5rem 0 3.5rem; }
+    .quickstart {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .quickstart h2 { margin: 0 0 0.5rem; font-size: 1.35rem; }
+    .quickstart p { margin: 0 0 1rem; color: var(--muted); }
+    .snippet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .snippet-card {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .snippet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      gap: 0.5rem;
+    }
+    .snippet-top strong { font-size: 0.9rem; color: var(--text); }
+    pre {
+      margin: 0;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+    }
+    .copy-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.35rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .card-head {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .card-head img {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card-head h2 {
+      margin: 0.15rem 0 0;
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+    .card-desc { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .meta-block h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .tool-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tool-list li code {
+      display: inline-block;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.18rem 0.5rem;
+      color: var(--teal);
+    }
+    .price-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .price-pill {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.82rem;
+    }
+    .endpoint-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .endpoint-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .endpoint-box code {
+      color: #e2e8f0;
+      word-break: break-all;
+      flex: 1 1 200px;
+    }
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .registries {
+      margin-top: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .registries h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+    .registries p { margin: 0 0 0.75rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Remote Streamable HTTP MCP + Apify Batch</span>
+      <h1>Apify Remote MCP Servers for Web, Docs, APIs &amp; Security</h1>
+      <p class="lead">
+        Zero-setup cloud MCP endpoints designed for AI coding agents and automation workflows.
+        Fast static HTTP + DOM engines, strict SSRF protection, and transparent Pay-Per-Event pricing.
+      </p>
+      <div class="hero-links">
+        <a class="btn primary" href="https://apify.com/drixxpik" target="_blank" rel="noopener noreferrer">Browse Apify Store Profile</a>
+        <a class="btn secondary" href="https://github.com/drix93/apify-mcp-servers" target="_blank" rel="noopener noreferrer">View GitHub Repository</a>
+        <a class="btn ghost" href="#quickstart">Connect in 30 Seconds</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <section id="quickstart" class="quickstart" aria-labelledby="quickstart-heading">
+      <h2 id="quickstart-heading">Connect All 5 Servers via Apify OAuth</h2>
+      <p>Use the unified Apify OAuth endpoint in Claude Code, Cursor, VS Code, or Claude.ai Connectors without storing static API keys.</p>
+      <div class="snippet-grid">
+        <div class="snippet-card">
+          <div class="snippet-top">
+            <strong>Claude Code CLI</strong>
+            <button type="button" class="copy-btn" data-copy="claude mcp add --transport http drixxpik-web-ops-suite &quot;https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp&quot;">Copy</button>
+          </div>
+          <pre><code>claude mcp add --transport http drixxpik-web-ops-suite &quot;https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp&quot;</code></pre>
+        </div>
+        <div class="snippet-card">
+          <div class="snippet-top">
+            <strong>mcp.json (Cursor / Windsurf)</strong>
+            <button type="button" class="copy-btn" data-copy="{
+  &quot;mcpServers&quot;: {
+    &quot;drixxpik-web-ops-suite&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp&quot;
+    }
+  }
+}">Copy</button>
+          </div>
+          <pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;drixxpik-web-ops-suite&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp&quot;
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" class="sr-only">Published MCP Server Catalog</h2>
+      <div class="grid">
+        
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/web-audit-mcp.png" alt="Website Speed, SEO &amp; WCAG/AODA Auditor icon" width="64" height="64" loading="lazy" />
+          <div>
+            <span class="badge">Performance, SEO &amp; Accessibility</span>
+            <h2>Website Speed, SEO &amp; WCAG/AODA Auditor</h2>
+          </div>
+        </div>
+        <p class="card-desc">Sub-second HTTP performance, technical SEO, and WCAG 2.1/2.2 &amp; AODA accessibility auditing with 0-100 category scores, SSRF protection, and top-3 plain-English fixes.</p>
+        <div class="meta-block">
+          <h3>MCP Tools</h3>
+          <ul class="tool-list"><li><code>audit_webpage</code></li><li><code>audit_batch_summary</code></li></ul>
+        </div>
+        <div class="meta-block">
+          <h3>Pay-Per-Event Pricing</h3>
+          <div class="price-row"><span class="price-pill"><code>page-audited</code> $0.02</span><span class="price-pill"><code>batch-audit-summary</code> $0.01</span></div>
+        </div>
+        <div class="endpoint-box">
+          <span class="endpoint-label">Standby MCP</span>
+          <code>https://drixxpik--web-audit-mcp.apify.actor/mcp</code>
+          <button type="button" class="copy-btn small" data-copy="https://drixxpik--web-audit-mcp.apify.actor/mcp">Copy URL</button>
+        </div>
+        <div class="card-actions">
+          <a class="btn primary" href="https://apify.com/drixxpik/web-audit-mcp" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
+          <a class="btn secondary" href="https://apify.com/drixxpik/web-audit-mcp/examples/wcag-aoda-seo-website-audit" target="_blank" rel="noopener noreferrer">Try Live Example</a>
+          <a class="btn ghost" href="https://github.com/drix93/apify-mcp-servers/blob/main/servers/web-audit-mcp/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/docs-to-llm-mcp.png" alt="Developer Docs &amp; llms.txt Context Fetcher icon" width="64" height="64" loading="lazy" />
+          <div>
+            <span class="badge">Docs &amp; RAG Context</span>
+            <h2>Developer Docs &amp; llms.txt Context Fetcher</h2>
+          </div>
+        </div>
+        <p class="card-desc">Strips navbars, sidebars, and cookie banners from docs HTML into token-counted Markdown with preserved code fences, /llms.txt discovery, and /sitemap.xml keyword ranking.</p>
+        <div class="meta-block">
+          <h3>MCP Tools</h3>
+          <ul class="tool-list"><li><code>fetch_docs_markdown</code></li><li><code>discover_llms_txt</code></li><li><code>search_docs_sitemap</code></li></ul>
+        </div>
+        <div class="meta-block">
+          <h3>Pay-Per-Event Pricing</h3>
+          <div class="price-row"><span class="price-pill"><code>docs-page-fetched</code> $0.01</span><span class="price-pill"><code>docs-sitemap-searched</code> $0.03</span></div>
+        </div>
+        <div class="endpoint-box">
+          <span class="endpoint-label">Standby MCP</span>
+          <code>https://drixxpik--docs-to-llm-mcp.apify.actor/mcp</code>
+          <button type="button" class="copy-btn small" data-copy="https://drixxpik--docs-to-llm-mcp.apify.actor/mcp">Copy URL</button>
+        </div>
+        <div class="card-actions">
+          <a class="btn primary" href="https://apify.com/drixxpik/docs-to-llm-mcp" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
+          <a class="btn secondary" href="https://apify.com/drixxpik/docs-to-llm-mcp/examples/docs-llms-txt-markdown-extractor" target="_blank" rel="noopener noreferrer">Try Live Example</a>
+          <a class="btn ghost" href="https://github.com/drix93/apify-mcp-servers/blob/main/servers/docs-to-llm-mcp/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/api-schema-mcp.png" alt="OpenAPI, Swagger &amp; API Contract Extractor icon" width="64" height="64" loading="lazy" />
+          <div>
+            <span class="badge">API Discovery &amp; Contracts</span>
+            <h2>OpenAPI, Swagger &amp; API Contract Extractor</h2>
+          </div>
+        </div>
+        <p class="card-desc">Discovers OpenAPI 3.x &amp; Swagger 2.0 specs (JSON/YAML), keyword-searches endpoints, resolves nested/circular $refs safely, and emits ready-to-run curl &amp; fetch snippets.</p>
+        <div class="meta-block">
+          <h3>MCP Tools</h3>
+          <ul class="tool-list"><li><code>discover_api_specs</code></li><li><code>search_api_endpoints</code></li><li><code>get_endpoint_contract</code></li></ul>
+        </div>
+        <div class="meta-block">
+          <h3>Pay-Per-Event Pricing</h3>
+          <div class="price-row"><span class="price-pill"><code>schema-discovered</code> $0.02</span><span class="price-pill"><code>endpoints-searched</code> $0.01</span><span class="price-pill"><code>endpoint-contract-extracted</code> $0.02</span></div>
+        </div>
+        <div class="endpoint-box">
+          <span class="endpoint-label">Standby MCP</span>
+          <code>https://drixxpik--api-schema-mcp.apify.actor/mcp</code>
+          <button type="button" class="copy-btn small" data-copy="https://drixxpik--api-schema-mcp.apify.actor/mcp">Copy URL</button>
+        </div>
+        <div class="card-actions">
+          <a class="btn primary" href="https://apify.com/drixxpik/api-schema-mcp" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
+          <a class="btn secondary" href="https://apify.com/drixxpik/api-schema-mcp/examples/openapi-swagger-endpoint-contract-extractor" target="_blank" rel="noopener noreferrer">Try Live Example</a>
+          <a class="btn ghost" href="https://github.com/drix93/apify-mcp-servers/blob/main/servers/api-schema-mcp/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/security-headers-mcp.png" alt="HTTP Security Headers, CSP &amp; TLS Auditor icon" width="64" height="64" loading="lazy" />
+          <div>
+            <span class="badge">AppSec, TLS &amp; DNS Posture</span>
+            <h2>HTTP Security Headers, CSP &amp; TLS Auditor</h2>
+          </div>
+        </div>
+        <p class="card-desc">Scores HSTS, Content-Security-Policy, CORS wildcards, Set-Cookie flags, live TLS certificate expiration, SPF/DMARC DNS records, and security.txt with A+ to F grades.</p>
+        <div class="meta-block">
+          <h3>MCP Tools</h3>
+          <ul class="tool-list"><li><code>audit_security_headers</code></li><li><code>audit_security_batch_summary</code></li></ul>
+        </div>
+        <div class="meta-block">
+          <h3>Pay-Per-Event Pricing</h3>
+          <div class="price-row"><span class="price-pill"><code>security-domain-audited</code> $0.02</span><span class="price-pill"><code>security-batch-summary</code> $0.01</span></div>
+        </div>
+        <div class="endpoint-box">
+          <span class="endpoint-label">Standby MCP</span>
+          <code>https://drixxpik--security-headers-mcp.apify.actor/mcp</code>
+          <button type="button" class="copy-btn small" data-copy="https://drixxpik--security-headers-mcp.apify.actor/mcp">Copy URL</button>
+        </div>
+        <div class="card-actions">
+          <a class="btn primary" href="https://apify.com/drixxpik/security-headers-mcp" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
+          <a class="btn secondary" href="https://apify.com/drixxpik/security-headers-mcp/examples/security-headers-csp-tls-audit" target="_blank" rel="noopener noreferrer">Try Live Example</a>
+          <a class="btn ghost" href="https://github.com/drix93/apify-mcp-servers/blob/main/servers/security-headers-mcp/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/robots-sitemap-seo-mcp.png" alt="Robots.txt, Sitemap &amp; Redirect SEO Auditor icon" width="64" height="64" loading="lazy" />
+          <div>
+            <span class="badge">Crawlability &amp; Technical SEO</span>
+            <h2>Robots.txt, Sitemap &amp; Redirect SEO Auditor</h2>
+          </div>
+        </div>
+        <p class="card-desc">Evaluates robots.txt permissions across GPTBot, ClaudeBot &amp; Googlebot, traces full 3xx redirect chains with canonical/noindex checks, and audits XML sitemaps.</p>
+        <div class="meta-block">
+          <h3>MCP Tools</h3>
+          <ul class="tool-list"><li><code>inspect_robots_txt</code></li><li><code>trace_redirect_chain</code></li><li><code>audit_sitemap_health</code></li></ul>
+        </div>
+        <div class="meta-block">
+          <h3>Pay-Per-Event Pricing</h3>
+          <div class="price-row"><span class="price-pill"><code>redirect-chain-traced</code> $0.02</span><span class="price-pill"><code>robots-inspected</code> $0.01</span><span class="price-pill"><code>sitemap-audited</code> $0.02</span></div>
+        </div>
+        <div class="endpoint-box">
+          <span class="endpoint-label">Standby MCP</span>
+          <code>https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp</code>
+          <button type="button" class="copy-btn small" data-copy="https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp">Copy URL</button>
+        </div>
+        <div class="card-actions">
+          <a class="btn primary" href="https://apify.com/drixxpik/robots-sitemap-seo-mcp" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
+          <a class="btn secondary" href="https://apify.com/drixxpik/robots-sitemap-seo-mcp/examples/robots-sitemap-redirect-seo-inspector" target="_blank" rel="noopener noreferrer">Try Live Example</a>
+          <a class="btn ghost" href="https://github.com/drix93/apify-mcp-servers/blob/main/servers/robots-sitemap-seo-mcp/README.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section id="connectors" class="registries" aria-labelledby="registries-heading">
+      <h2 id="registries-heading">MCP Registries &amp; Ecosystem Links</h2>
+      <p>
+        Standardized <code>server.json</code> manifests for the Official Model Context Protocol Registry and client configuration templates for Cursor, VS Code, Windsurf, and Claude Desktop live in the GitHub repository.
+        Launching Dec 9, 2026: <strong>RSS, Atom, JSON Feed &amp; Release Notes Extractor (<code>changelog-rss-mcp</code>)</strong>.
+      </p>
+      <div id="glama-connectors" class="hero-links">
+        <a class="btn secondary" href="https://glama.ai/mcp/connectors" target="_blank" rel="noopener noreferrer">Glama MCP Connectors</a>
+        <a class="btn secondary" href="https://github.com/drix93/apify-mcp-servers/blob/main/catalog.json" target="_blank" rel="noopener noreferrer">Machine-Readable catalog.json</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Built by Adrian Dixon (<a href="https://apify.com/drixxpik" target="_blank" rel="noopener noreferrer">drixxpik on Apify</a> · <a href="https://github.com/drix93/apify-mcp-servers" target="_blank" rel="noopener noreferrer">GitHub</a>) · MIT License
+    </div>
+  </footer>
+
+  <div id="copy-status" class="sr-only" aria-live="polite"></div>
+  <script>
+    (function () {
+      var status = document.getElementById('copy-status');
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            var orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            if (status) status.textContent = 'Copied snippet to clipboard.';
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+# Apify Remote MCP Servers (`drixxpik`)
+
+[![Hosted on Apify](https://img.shields.io/badge/Hosted%20on-Apify%20Store-00A88F)](https://apify.com/drixxpik)
+[![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-2563EB)](https://modelcontextprotocol.io/)
+[![Showcase Site](https://img.shields.io/badge/Docs-GitHub%20Pages-0F172A)](https://drix93.github.io/apify-mcp-servers/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Fast, deterministic **Remote Streamable HTTP MCP Servers** and **Apify Batch Actors** built for AI coding agents, AppSec checks, API schema extraction, and technical SEO diagnostics — zero headless-browser bloat, strict SSRF IP filtering, and transparent Pay-Per-Event pricing.
+
+**[Browse the Live Showcase Website](https://drix93.github.io/apify-mcp-servers/)** · **[Apify Store Profile](https://apify.com/drixxpik)**
+
+---
+
+## Available Remote MCP Servers
+
+| Server | Focus | MCP Tools | Store & Live Task | Pay-Per-Event Pricing |
+| :--- | :--- | :--- | :--- | :--- |
+| [**Website Speed, SEO & WCAG/AODA Auditor**](servers/web-audit-mcp/README.md) | Performance, SEO & Accessibility | `audit_webpage`, `audit_batch_summary` | [Apify Store](https://apify.com/drixxpik/web-audit-mcp) · [Live Example](https://apify.com/drixxpik/web-audit-mcp/examples/wcag-aoda-seo-website-audit) | `page-audited` ($0.02), `batch-audit-summary` ($0.01) |
+| [**Developer Docs & llms.txt Context Fetcher**](servers/docs-to-llm-mcp/README.md) | Docs & RAG Context | `fetch_docs_markdown`, `discover_llms_txt`, `search_docs_sitemap` | [Apify Store](https://apify.com/drixxpik/docs-to-llm-mcp) · [Live Example](https://apify.com/drixxpik/docs-to-llm-mcp/examples/docs-llms-txt-markdown-extractor) | `docs-page-fetched` ($0.01), `docs-sitemap-searched` ($0.03) |
+| [**OpenAPI, Swagger & API Contract Extractor**](servers/api-schema-mcp/README.md) | API Discovery & Contracts | `discover_api_specs`, `search_api_endpoints`, `get_endpoint_contract` | [Apify Store](https://apify.com/drixxpik/api-schema-mcp) · [Live Example](https://apify.com/drixxpik/api-schema-mcp/examples/openapi-swagger-endpoint-contract-extractor) | `schema-discovered` ($0.02), `endpoints-searched` ($0.01), `endpoint-contract-extracted` ($0.02) |
+| [**HTTP Security Headers, CSP & TLS Auditor**](servers/security-headers-mcp/README.md) | AppSec, TLS & DNS Posture | `audit_security_headers`, `audit_security_batch_summary` | [Apify Store](https://apify.com/drixxpik/security-headers-mcp) · [Live Example](https://apify.com/drixxpik/security-headers-mcp/examples/security-headers-csp-tls-audit) | `security-domain-audited` ($0.02), `security-batch-summary` ($0.01) |
+| [**Robots.txt, Sitemap & Redirect SEO Auditor**](servers/robots-sitemap-seo-mcp/README.md) | Crawlability & Technical SEO | `inspect_robots_txt`, `trace_redirect_chain`, `audit_sitemap_health` | [Apify Store](https://apify.com/drixxpik/robots-sitemap-seo-mcp) · [Live Example](https://apify.com/drixxpik/robots-sitemap-seo-mcp/examples/robots-sitemap-redirect-seo-inspector) | `redirect-chain-traced` ($0.02), `robots-inspected` ($0.01), `sitemap-audited` ($0.02) |
+
+> **Coming Dec 9, 2026:** **RSS, Atom, JSON Feed & Release Notes Extractor (`changelog-rss-mcp`)** for monitoring RSS 2.0, Atom, JSON Feed, and public GitHub releases without API tokens.
+
+---
+
+## Quick Start (Connect All 5 Servers at Once)
+
+### 1. Claude Code (Single Command via Apify OAuth)
+```bash
+claude mcp add --transport http drixxpik-web-ops-suite "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp"
+```
+
+### 2. Cursor / Windsurf (`mcp.json`)
+Copy [`configs/cursor-standby-all.json`](configs/cursor-standby-all.json) for direct Standby `/mcp` access with your Apify token, or [`configs/apify-oauth-bundle.json`](configs/apify-oauth-bundle.json) for OAuth login:
+
+```json
+{
+  "mcpServers": {
+    "drixxpik-web-ops-suite": {
+      "url": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp"
+    }
+  }
+}
+```
+
+### 3. VS Code (`.vscode/mcp.json`)
+Use [`configs/vscode-mcp.json`](configs/vscode-mcp.json), which prompts securely for your Apify token at launch (`${input:apify_token}`).
+
+### 4. Claude Desktop (`claude_desktop_config.json`)
+Use [`configs/claude-desktop-remote.json`](configs/claude-desktop-remote.json) (`npx -y mcp-remote`) or add the OAuth bundle URL in **Claude.ai / ChatGPT Connectors**.
+
+---
+
+## Per-Server Documentation & Official Registry Manifests
+
+- [Website Speed, SEO & WCAG/AODA Auditor](servers/web-audit-mcp/README.md) — `https://drixxpik--web-audit-mcp.apify.actor/mcp` ([Registry JSON](servers/web-audit-mcp/server.json))
+- [Developer Docs & llms.txt Context Fetcher](servers/docs-to-llm-mcp/README.md) — `https://drixxpik--docs-to-llm-mcp.apify.actor/mcp` ([Registry JSON](servers/docs-to-llm-mcp/server.json))
+- [OpenAPI, Swagger & API Contract Extractor](servers/api-schema-mcp/README.md) — `https://drixxpik--api-schema-mcp.apify.actor/mcp` ([Registry JSON](servers/api-schema-mcp/server.json))
+- [HTTP Security Headers, CSP & TLS Auditor](servers/security-headers-mcp/README.md) — `https://drixxpik--security-headers-mcp.apify.actor/mcp` ([Registry JSON](servers/security-headers-mcp/server.json))
+- [Robots.txt, Sitemap & Redirect SEO Auditor](servers/robots-sitemap-seo-mcp/README.md) — `https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp` ([Registry JSON](servers/robots-sitemap-seo-mcp/server.json))
+
+- Machine-readable catalog: [`catalog.json`](catalog.json)
+- Ready-to-paste client configs: [`configs/`](configs/)
+
+---
+
+## Architecture & Security Guarantees
+
+- **Stateless Streamable HTTP (`/mcp`):** Every server runs in Apify Standby mode with deterministic JSON-RPC responses and zero local runtime setup.
+- **Strict SSRF Protection:** All URLs and redirect `Location` hops resolve DNS first and block loopback (`127.0.0.1`, `::1`), RFC 1918 private networks, link-local cloud metadata IPs (`169.254.169.254`), `.local`, and `.internal` hosts.
+- **LLM Token Budgeting:** Docs and schema tools strip UI chrome and bound output payload size with `estimatedTokens` counters and cycle-safe `$ref` expansion.

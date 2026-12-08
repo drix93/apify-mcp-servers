@@ -1,0 +1,169 @@
+{
+  "name": "Apify Remote MCP Servers by drixxpik",
+  "author": "Adrian Dixon",
+  "github": "https://github.com/drix93/apify-mcp-servers",
+  "website": "https://drix93.github.io/apify-mcp-servers/",
+  "apifyProfile": "https://apify.com/drixxpik",
+  "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp",
+  "updatedAt": "2026-12-08",
+  "servers": [
+    {
+      "slug": "web-audit-mcp",
+      "registryName": "io.github.drix93/web-audit-mcp",
+      "title": "Website Speed, SEO & WCAG/AODA Auditor",
+      "category": "Performance, SEO & Accessibility",
+      "summary": "Sub-second HTTP performance, technical SEO, and WCAG 2.1/2.2 & AODA accessibility auditing with 0-100 category scores, SSRF protection, and top-3 plain-English fixes.",
+      "storeUrl": "https://apify.com/drixxpik/web-audit-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/web-audit-mcp/examples/wcag-aoda-seo-website-audit",
+      "standbyMcpUrl": "https://drixxpik--web-audit-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp",
+      "tools": [
+        "audit_webpage",
+        "audit_batch_summary"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "page-audited",
+          "title": "Webpage audited",
+          "priceUsd": "$0.02"
+        },
+        {
+          "eventKey": "batch-audit-summary",
+          "title": "Batch audit summary generated",
+          "priceUsd": "$0.01"
+        }
+      ],
+      "serverJsonPath": "servers/web-audit-mcp/server.json",
+      "iconPath": "docs/assets/web-audit-mcp.png"
+    },
+    {
+      "slug": "docs-to-llm-mcp",
+      "registryName": "io.github.drix93/docs-to-llm-mcp",
+      "title": "Developer Docs & llms.txt Context Fetcher",
+      "category": "Docs & RAG Context",
+      "summary": "Strips navbars, sidebars, and cookie banners from docs HTML into token-counted Markdown with preserved code fences, /llms.txt discovery, and /sitemap.xml keyword ranking.",
+      "storeUrl": "https://apify.com/drixxpik/docs-to-llm-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/docs-to-llm-mcp/examples/docs-llms-txt-markdown-extractor",
+      "standbyMcpUrl": "https://drixxpik--docs-to-llm-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/docs-to-llm-mcp",
+      "tools": [
+        "fetch_docs_markdown",
+        "discover_llms_txt",
+        "search_docs_sitemap"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "docs-page-fetched",
+          "title": "Documentation page converted to clean Markdown",
+          "priceUsd": "$0.01"
+        },
+        {
+          "eventKey": "docs-sitemap-searched",
+          "title": "Documentation sitemap searched & ranked",
+          "priceUsd": "$0.03"
+        }
+      ],
+      "serverJsonPath": "servers/docs-to-llm-mcp/server.json",
+      "iconPath": "docs/assets/docs-to-llm-mcp.png"
+    },
+    {
+      "slug": "api-schema-mcp",
+      "registryName": "io.github.drix93/api-schema-mcp",
+      "title": "OpenAPI, Swagger & API Contract Extractor",
+      "category": "API Discovery & Contracts",
+      "summary": "Discovers OpenAPI 3.x & Swagger 2.0 specs (JSON/YAML), keyword-searches endpoints, resolves nested/circular $refs safely, and emits ready-to-run curl & fetch snippets.",
+      "storeUrl": "https://apify.com/drixxpik/api-schema-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/api-schema-mcp/examples/openapi-swagger-endpoint-contract-extractor",
+      "standbyMcpUrl": "https://drixxpik--api-schema-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/api-schema-mcp",
+      "tools": [
+        "discover_api_specs",
+        "search_api_endpoints",
+        "get_endpoint_contract"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "schema-discovered",
+          "title": "API schema discovered and parsed",
+          "priceUsd": "$0.02"
+        },
+        {
+          "eventKey": "endpoints-searched",
+          "title": "API endpoints keyword-searched",
+          "priceUsd": "$0.01"
+        },
+        {
+          "eventKey": "endpoint-contract-extracted",
+          "title": "Endpoint contract extracted with snippets",
+          "priceUsd": "$0.02"
+        }
+      ],
+      "serverJsonPath": "servers/api-schema-mcp/server.json",
+      "iconPath": "docs/assets/api-schema-mcp.png"
+    },
+    {
+      "slug": "security-headers-mcp",
+      "registryName": "io.github.drix93/security-headers-mcp",
+      "title": "HTTP Security Headers, CSP & TLS Auditor",
+      "category": "AppSec, TLS & DNS Posture",
+      "summary": "Scores HSTS, Content-Security-Policy, CORS wildcards, Set-Cookie flags, live TLS certificate expiration, SPF/DMARC DNS records, and security.txt with A+ to F grades.",
+      "storeUrl": "https://apify.com/drixxpik/security-headers-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/security-headers-mcp/examples/security-headers-csp-tls-audit",
+      "standbyMcpUrl": "https://drixxpik--security-headers-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/security-headers-mcp",
+      "tools": [
+        "audit_security_headers",
+        "audit_security_batch_summary"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "security-domain-audited",
+          "title": "Domain security headers & TLS audited",
+          "priceUsd": "$0.02"
+        },
+        {
+          "eventKey": "security-batch-summary",
+          "title": "Multi-domain security summary generated",
+          "priceUsd": "$0.01"
+        }
+      ],
+      "serverJsonPath": "servers/security-headers-mcp/server.json",
+      "iconPath": "docs/assets/security-headers-mcp.png"
+    },
+    {
+      "slug": "robots-sitemap-seo-mcp",
+      "registryName": "io.github.drix93/robots-sitemap-seo-mcp",
+      "title": "Robots.txt, Sitemap & Redirect SEO Auditor",
+      "category": "Crawlability & Technical SEO",
+      "summary": "Evaluates robots.txt permissions across GPTBot, ClaudeBot & Googlebot, traces full 3xx redirect chains with canonical/noindex checks, and audits XML sitemaps.",
+      "storeUrl": "https://apify.com/drixxpik/robots-sitemap-seo-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/robots-sitemap-seo-mcp/examples/robots-sitemap-redirect-seo-inspector",
+      "standbyMcpUrl": "https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/robots-sitemap-seo-mcp",
+      "tools": [
+        "inspect_robots_txt",
+        "trace_redirect_chain",
+        "audit_sitemap_health"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "redirect-chain-traced",
+          "title": "HTTP redirect chain & indexability traced",
+          "priceUsd": "$0.02"
+        },
+        {
+          "eventKey": "robots-inspected",
+          "title": "robots.txt & AI crawler rules inspected",
+          "priceUsd": "$0.01"
+        },
+        {
+          "eventKey": "sitemap-audited",
+          "title": "XML sitemap health audited",
+          "priceUsd": "$0.02"
+        }
+      ],
+      "serverJsonPath": "servers/robots-sitemap-seo-mcp/server.json",
+      "iconPath": "docs/assets/robots-sitemap-seo-mcp.png"
+    }
+  ]
+}

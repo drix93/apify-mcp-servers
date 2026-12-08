@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.drix93/api-schema-mcp",
+  "title": "OpenAPI, Swagger & API Contract Extractor",
+  "description": "Discover OpenAPI/Swagger specs, search endpoints & extract $ref-resolved contracts with snippets.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/drixxpik/api-schema-mcp",
+  "repository": {
+    "url": "https://github.com/drix93/apify-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/api-schema-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=drixxpik/api-schema-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://drixxpik--api-schema-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format: Bearer <YOUR_APIFY_API_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.drix93/docs-to-llm-mcp",
+  "title": "Developer Docs & llms.txt Context Fetcher",
+  "description": "Clean Markdown docs, /llms.txt discovery & sitemap keyword search for AI agents over remote MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/drixxpik/docs-to-llm-mcp",
+  "repository": {
+    "url": "https://github.com/drix93/apify-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/docs-to-llm-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=drixxpik/docs-to-llm-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://drixxpik--docs-to-llm-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format: Bearer <YOUR_APIFY_API_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

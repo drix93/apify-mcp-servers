@@ -1,0 +1,47 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "apify_token",
+      "description": "Apify API Token (from https://console.apify.com/settings/integrations)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "web-audit-mcp": {
+      "type": "http",
+      "url": "https://drixxpik--web-audit-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
+    },
+    "docs-to-llm-mcp": {
+      "type": "http",
+      "url": "https://drixxpik--docs-to-llm-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
+    },
+    "api-schema-mcp": {
+      "type": "http",
+      "url": "https://drixxpik--api-schema-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
+    },
+    "security-headers-mcp": {
+      "type": "http",
+      "url": "https://drixxpik--security-headers-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
+    },
+    "robots-sitemap-seo-mcp": {
+      "type": "http",
+      "url": "https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
+    }
+  }
+}

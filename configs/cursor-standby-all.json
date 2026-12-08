@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "web-audit-mcp": {
+      "url": "https://drixxpik--web-audit-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "docs-to-llm-mcp": {
+      "url": "https://drixxpik--docs-to-llm-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "api-schema-mcp": {
+      "url": "https://drixxpik--api-schema-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "security-headers-mcp": {
+      "url": "https://drixxpik--security-headers-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "robots-sitemap-seo-mcp": {
+      "url": "https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}

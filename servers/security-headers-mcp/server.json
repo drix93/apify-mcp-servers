@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.drix93/security-headers-mcp",
+  "title": "HTTP Security Headers, CSP & TLS Auditor",
+  "description": "Audit HTTP security headers, CSP, CORS, cookies, TLS expiry & SPF/DMARC with A+ to F grades.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/drixxpik/security-headers-mcp",
+  "repository": {
+    "url": "https://github.com/drix93/apify-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/security-headers-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=drixxpik/security-headers-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://drixxpik--security-headers-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format: Bearer <YOUR_APIFY_API_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
