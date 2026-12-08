@@ -1,9 +1,12 @@
 # OpenAPI, Swagger & API Contract Extractor (`api-schema-mcp`)
 
+[![OpenAPI, Swagger & API Contract Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp)
+
 Discovers OpenAPI 3.x & Swagger 2.0 specs (JSON/YAML), keyword-searches endpoints, resolves nested/circular $refs safely, and emits ready-to-run curl & fetch snippets.
 
 - **Apify Store:** https://apify.com/drixxpik/api-schema-mcp
 - **Live Example / Batch Task:** [OpenAPI & Swagger Endpoint Contract Extractor](https://apify.com/drixxpik/api-schema-mcp/examples/openapi-swagger-endpoint-contract-extractor)
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--api-schema-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/api-schema-mcp`
 

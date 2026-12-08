@@ -1,9 +1,12 @@
 # Website Speed, SEO & WCAG/AODA Auditor (`web-audit-mcp`)
 
+[![Website Speed, SEO & WCAG/AODA Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp)
+
 Sub-second HTTP performance, technical SEO, and WCAG 2.1/2.2 & AODA accessibility auditing with 0-100 category scores, SSRF protection, and top-3 plain-English fixes.
 
 - **Apify Store:** https://apify.com/drixxpik/web-audit-mcp
 - **Live Example / Batch Task:** [WCAG/AODA & Technical SEO Website Audit](https://apify.com/drixxpik/web-audit-mcp/examples/wcag-aoda-seo-website-audit)
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--web-audit-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/web-audit-mcp`
 

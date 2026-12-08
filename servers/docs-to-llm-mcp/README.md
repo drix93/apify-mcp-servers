@@ -1,9 +1,12 @@
 # Developer Docs & llms.txt Context Fetcher (`docs-to-llm-mcp`)
 
+[![Developer Docs & llms.txt Context Fetcher MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp)
+
 Strips navbars, sidebars, and cookie banners from docs HTML into token-counted Markdown with preserved code fences, /llms.txt discovery, and /sitemap.xml keyword ranking.
 
 - **Apify Store:** https://apify.com/drixxpik/docs-to-llm-mcp
 - **Live Example / Batch Task:** [Developer Docs & llms.txt to Markdown for LLMs](https://apify.com/drixxpik/docs-to-llm-mcp/examples/docs-llms-txt-markdown-extractor)
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--docs-to-llm-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/docs-to-llm-mcp`
 

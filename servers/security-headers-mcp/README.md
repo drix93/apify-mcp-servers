@@ -1,9 +1,12 @@
 # HTTP Security Headers, CSP & TLS Auditor (`security-headers-mcp`)
 
+[![HTTP Security Headers, CSP & TLS Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp)
+
 Scores HSTS, Content-Security-Policy, CORS wildcards, Set-Cookie flags, live TLS certificate expiration, SPF/DMARC DNS records, and security.txt with A+ to F grades.
 
 - **Apify Store:** https://apify.com/drixxpik/security-headers-mcp
 - **Live Example / Batch Task:** [HTTP Security Headers, CSP & TLS Audit](https://apify.com/drixxpik/security-headers-mcp/examples/security-headers-csp-tls-audit)
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--security-headers-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/security-headers-mcp`
 

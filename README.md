@@ -7,7 +7,9 @@
 
 Fast, deterministic **Remote Streamable HTTP MCP Servers** and **Apify Batch Actors** built for AI coding agents, AppSec checks, API schema extraction, and technical SEO diagnostics — zero headless-browser bloat, strict SSRF IP filtering, and transparent Pay-Per-Event pricing.
 
-**[Browse the Live Showcase Website](https://drix93.github.io/apify-mcp-servers/)** · **[Apify Store Profile](https://apify.com/drixxpik)**
+**[Browse the Live Showcase Website](https://drix93.github.io/apify-mcp-servers/)** · **[Apify Store Profile](https://apify.com/drixxpik)** · **[Glama Connectors](https://glama.ai/mcp/connectors)**
+
+[![Website Speed, SEO & WCAG/AODA Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp) [![Developer Docs & llms.txt Context Fetcher MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp) [![OpenAPI, Swagger & API Contract Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp) [![HTTP Security Headers, CSP & TLS Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp) [![Robots.txt, Sitemap & Redirect SEO Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp)
 
 ---
 
@@ -55,11 +57,11 @@ Use [`configs/claude-desktop-remote.json`](configs/claude-desktop-remote.json) (
 
 ## Per-Server Documentation & Official Registry Manifests
 
-- [Website Speed, SEO & WCAG/AODA Auditor](servers/web-audit-mcp/README.md) — `https://drixxpik--web-audit-mcp.apify.actor/mcp` ([Registry JSON](servers/web-audit-mcp/server.json))
-- [Developer Docs & llms.txt Context Fetcher](servers/docs-to-llm-mcp/README.md) — `https://drixxpik--docs-to-llm-mcp.apify.actor/mcp` ([Registry JSON](servers/docs-to-llm-mcp/server.json))
-- [OpenAPI, Swagger & API Contract Extractor](servers/api-schema-mcp/README.md) — `https://drixxpik--api-schema-mcp.apify.actor/mcp` ([Registry JSON](servers/api-schema-mcp/server.json))
-- [HTTP Security Headers, CSP & TLS Auditor](servers/security-headers-mcp/README.md) — `https://drixxpik--security-headers-mcp.apify.actor/mcp` ([Registry JSON](servers/security-headers-mcp/server.json))
-- [Robots.txt, Sitemap & Redirect SEO Auditor](servers/robots-sitemap-seo-mcp/README.md) — `https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp` ([Registry JSON](servers/robots-sitemap-seo-mcp/server.json))
+- [Website Speed, SEO & WCAG/AODA Auditor](servers/web-audit-mcp/README.md) — `https://drixxpik--web-audit-mcp.apify.actor/mcp` · [![Website Speed, SEO & WCAG/AODA Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp) ([Registry JSON](servers/web-audit-mcp/server.json))
+- [Developer Docs & llms.txt Context Fetcher](servers/docs-to-llm-mcp/README.md) — `https://drixxpik--docs-to-llm-mcp.apify.actor/mcp` · [![Developer Docs & llms.txt Context Fetcher MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp) ([Registry JSON](servers/docs-to-llm-mcp/server.json))
+- [OpenAPI, Swagger & API Contract Extractor](servers/api-schema-mcp/README.md) — `https://drixxpik--api-schema-mcp.apify.actor/mcp` · [![OpenAPI, Swagger & API Contract Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp) ([Registry JSON](servers/api-schema-mcp/server.json))
+- [HTTP Security Headers, CSP & TLS Auditor](servers/security-headers-mcp/README.md) — `https://drixxpik--security-headers-mcp.apify.actor/mcp` · [![HTTP Security Headers, CSP & TLS Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp) ([Registry JSON](servers/security-headers-mcp/server.json))
+- [Robots.txt, Sitemap & Redirect SEO Auditor](servers/robots-sitemap-seo-mcp/README.md) — `https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp` · [![Robots.txt, Sitemap & Redirect SEO Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp) ([Registry JSON](servers/robots-sitemap-seo-mcp/server.json))
 
 - Machine-readable catalog: [`catalog.json`](catalog.json)
 - Ready-to-paste client configs: [`configs/`](configs/)

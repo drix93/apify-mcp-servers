@@ -184,6 +184,9 @@
       line-height: 1.25;
     }
     .card-desc { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .glama-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .glama-badge { display: inline-flex; align-items: center; line-height: 0; border-radius: 4px; }
+    .glama-badges-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 1rem; }
     .meta-block h3 {
       margin: 0 0 0.4rem;
       font-size: 0.8rem;
@@ -332,6 +335,11 @@
             <h2>Website Speed, SEO &amp; WCAG/AODA Auditor</h2>
           </div>
         </div>
+        <div class="glama-row">
+          <a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp" target="_blank" rel="noopener">
+            <img src="https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg" alt="Website Speed, SEO &amp; WCAG/AODA Auditor MCP connector on Glama" width="110" height="20" loading="lazy" />
+          </a>
+        </div>
         <p class="card-desc">Sub-second HTTP performance, technical SEO, and WCAG 2.1/2.2 &amp; AODA accessibility auditing with 0-100 category scores, SSRF protection, and top-3 plain-English fixes.</p>
         <div class="meta-block">
           <h3>MCP Tools</h3>
@@ -359,6 +367,11 @@
             <span class="badge">Docs &amp; RAG Context</span>
             <h2>Developer Docs &amp; llms.txt Context Fetcher</h2>
           </div>
+        </div>
+        <div class="glama-row">
+          <a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp" target="_blank" rel="noopener">
+            <img src="https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg" alt="Developer Docs &amp; llms.txt Context Fetcher MCP connector on Glama" width="110" height="20" loading="lazy" />
+          </a>
         </div>
         <p class="card-desc">Strips navbars, sidebars, and cookie banners from docs HTML into token-counted Markdown with preserved code fences, /llms.txt discovery, and /sitemap.xml keyword ranking.</p>
         <div class="meta-block">
@@ -388,6 +401,11 @@
             <h2>OpenAPI, Swagger &amp; API Contract Extractor</h2>
           </div>
         </div>
+        <div class="glama-row">
+          <a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp" target="_blank" rel="noopener">
+            <img src="https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg" alt="OpenAPI, Swagger &amp; API Contract Extractor MCP connector on Glama" width="110" height="20" loading="lazy" />
+          </a>
+        </div>
         <p class="card-desc">Discovers OpenAPI 3.x &amp; Swagger 2.0 specs (JSON/YAML), keyword-searches endpoints, resolves nested/circular $refs safely, and emits ready-to-run curl &amp; fetch snippets.</p>
         <div class="meta-block">
           <h3>MCP Tools</h3>
@@ -416,6 +434,11 @@
             <h2>HTTP Security Headers, CSP &amp; TLS Auditor</h2>
           </div>
         </div>
+        <div class="glama-row">
+          <a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp" target="_blank" rel="noopener">
+            <img src="https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg" alt="HTTP Security Headers, CSP &amp; TLS Auditor MCP connector on Glama" width="110" height="20" loading="lazy" />
+          </a>
+        </div>
         <p class="card-desc">Scores HSTS, Content-Security-Policy, CORS wildcards, Set-Cookie flags, live TLS certificate expiration, SPF/DMARC DNS records, and security.txt with A+ to F grades.</p>
         <div class="meta-block">
           <h3>MCP Tools</h3>
@@ -443,6 +466,11 @@
             <span class="badge">Crawlability &amp; Technical SEO</span>
             <h2>Robots.txt, Sitemap &amp; Redirect SEO Auditor</h2>
           </div>
+        </div>
+        <div class="glama-row">
+          <a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp" target="_blank" rel="noopener">
+            <img src="https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg" alt="Robots.txt, Sitemap &amp; Redirect SEO Auditor MCP connector on Glama" width="110" height="20" loading="lazy" />
+          </a>
         </div>
         <p class="card-desc">Evaluates robots.txt permissions across GPTBot, ClaudeBot &amp; Googlebot, traces full 3xx redirect chains with canonical/noindex checks, and audits XML sitemaps.</p>
         <div class="meta-block">
@@ -473,9 +501,14 @@
         Standardized <code>server.json</code> manifests for the Official Model Context Protocol Registry and client configuration templates for Cursor, VS Code, Windsurf, and Claude Desktop live in the GitHub repository.
         Launching Dec 9, 2026: <strong>RSS, Atom, JSON Feed &amp; Release Notes Extractor (<code>changelog-rss-mcp</code>)</strong>.
       </p>
-      <div id="glama-connectors" class="hero-links">
-        <a class="btn secondary" href="https://glama.ai/mcp/connectors" target="_blank" rel="noopener noreferrer">Glama MCP Connectors</a>
-        <a class="btn secondary" href="https://github.com/drix93/apify-mcp-servers/blob/main/catalog.json" target="_blank" rel="noopener noreferrer">Machine-Readable catalog.json</a>
+      <div id="glama-connectors">
+        <div class="glama-badges-grid">
+          <a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp" target="_blank" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg" alt="Website Speed, SEO &amp; WCAG/AODA Auditor MCP connector on Glama" width="110" height="20" loading="lazy" /></a><a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp" target="_blank" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg" alt="Developer Docs &amp; llms.txt Context Fetcher MCP connector on Glama" width="110" height="20" loading="lazy" /></a><a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp" target="_blank" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg" alt="OpenAPI, Swagger &amp; API Contract Extractor MCP connector on Glama" width="110" height="20" loading="lazy" /></a><a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp" target="_blank" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg" alt="HTTP Security Headers, CSP &amp; TLS Auditor MCP connector on Glama" width="110" height="20" loading="lazy" /></a><a class="glama-badge" href="https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp" target="_blank" rel="noopener"><img src="https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg" alt="Robots.txt, Sitemap &amp; Redirect SEO Auditor MCP connector on Glama" width="110" height="20" loading="lazy" /></a>
+        </div>
+        <div class="hero-links">
+          <a class="btn secondary" href="https://glama.ai" target="_blank" rel="noopener">Indexed on Glama</a>
+          <a class="btn secondary" href="https://github.com/drix93/apify-mcp-servers/blob/main/catalog.json" target="_blank" rel="noopener noreferrer">Machine-Readable catalog.json</a>
+        </div>
       </div>
     </section>
   </main>

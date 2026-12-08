@@ -1,9 +1,12 @@
 # Robots.txt, Sitemap & Redirect SEO Auditor (`robots-sitemap-seo-mcp`)
 
+[![Robots.txt, Sitemap & Redirect SEO Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp)
+
 Evaluates robots.txt permissions across GPTBot, ClaudeBot & Googlebot, traces full 3xx redirect chains with canonical/noindex checks, and audits XML sitemaps.
 
 - **Apify Store:** https://apify.com/drixxpik/robots-sitemap-seo-mcp
 - **Live Example / Batch Task:** [Robots.txt, Sitemap & Redirect SEO Check](https://apify.com/drixxpik/robots-sitemap-seo-mcp/examples/robots-sitemap-redirect-seo-inspector)
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/robots-sitemap-seo-mcp`
 
