@@ -5,7 +5,7 @@
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp"
+        "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp"
       ]
     }
   }

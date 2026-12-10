@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.drix93/changelog-rss-mcp",
+  "title": "RSS, Atom, JSON Feed & Release Notes Extractor",
+  "description": "Normalize RSS, Atom, JSON Feed & GitHub Releases into token-counted entries with semver tags.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/drixxpik/changelog-rss-mcp",
+  "repository": {
+    "url": "https://github.com/drix93/apify-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/changelog-rss-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=drixxpik/changelog-rss-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://drixxpik--changelog-rss-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format: Bearer <YOUR_APIFY_API_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

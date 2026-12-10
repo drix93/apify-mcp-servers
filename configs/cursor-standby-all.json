@@ -29,6 +29,12 @@
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
       }
+    },
+    "changelog-rss-mcp": {
+      "url": "https://drixxpik--changelog-rss-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
     }
   }
 }

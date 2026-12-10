@@ -5,11 +5,11 @@
 [![Showcase Site](https://img.shields.io/badge/Docs-GitHub%20Pages-0F172A)](https://drix93.github.io/apify-mcp-servers/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Fast, deterministic **Remote Streamable HTTP MCP Servers** and **Apify Batch Actors** built for AI coding agents, AppSec checks, API schema extraction, and technical SEO diagnostics — zero headless-browser bloat, strict SSRF IP filtering, and transparent Pay-Per-Event pricing.
+Fast, deterministic **Remote Streamable HTTP MCP Servers** and **Apify Batch Actors** built for AI coding agents, AppSec checks, API schema extraction, technical SEO diagnostics, and changelog/feed/release monitoring — zero headless-browser bloat, strict SSRF IP filtering, and transparent Pay-Per-Event pricing.
 
 **[Browse the Live Showcase Website](https://drix93.github.io/apify-mcp-servers/)** · **[Apify Store Profile](https://apify.com/drixxpik)** · **[Glama Connectors](https://glama.ai/mcp/connectors)**
 
-[![Website Speed, SEO & WCAG/AODA Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp) [![Developer Docs & llms.txt Context Fetcher MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp) [![OpenAPI, Swagger & API Contract Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp) [![HTTP Security Headers, CSP & TLS Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp) [![Robots.txt, Sitemap & Redirect SEO Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp)
+[![Website Speed, SEO & WCAG/AODA Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp) [![Developer Docs & llms.txt Context Fetcher MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp) [![OpenAPI, Swagger & API Contract Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp) [![HTTP Security Headers, CSP & TLS Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp) [![Robots.txt, Sitemap & Redirect SEO Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp) [![RSS, Atom, JSON Feed & Release Notes Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/changelog-rss-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/changelog-rss-mcp)
 
 ---
 
@@ -22,16 +22,15 @@ Fast, deterministic **Remote Streamable HTTP MCP Servers** and **Apify Batch Act
 | [**OpenAPI, Swagger & API Contract Extractor**](servers/api-schema-mcp/README.md) | API Discovery & Contracts | `discover_api_specs`, `search_api_endpoints`, `get_endpoint_contract` | [Apify Store](https://apify.com/drixxpik/api-schema-mcp) · [Live Example](https://apify.com/drixxpik/api-schema-mcp/examples/openapi-swagger-endpoint-contract-extractor) | `schema-discovered` ($0.02), `endpoints-searched` ($0.01), `endpoint-contract-extracted` ($0.02) |
 | [**HTTP Security Headers, CSP & TLS Auditor**](servers/security-headers-mcp/README.md) | AppSec, TLS & DNS Posture | `audit_security_headers`, `audit_security_batch_summary` | [Apify Store](https://apify.com/drixxpik/security-headers-mcp) · [Live Example](https://apify.com/drixxpik/security-headers-mcp/examples/security-headers-csp-tls-audit) | `security-domain-audited` ($0.02), `security-batch-summary` ($0.01) |
 | [**Robots.txt, Sitemap & Redirect SEO Auditor**](servers/robots-sitemap-seo-mcp/README.md) | Crawlability & Technical SEO | `inspect_robots_txt`, `trace_redirect_chain`, `audit_sitemap_health` | [Apify Store](https://apify.com/drixxpik/robots-sitemap-seo-mcp) · [Live Example](https://apify.com/drixxpik/robots-sitemap-seo-mcp/examples/robots-sitemap-redirect-seo-inspector) | `redirect-chain-traced` ($0.02), `robots-inspected` ($0.01), `sitemap-audited` ($0.02) |
-
-> **Coming Dec 9, 2026:** **RSS, Atom, JSON Feed & Release Notes Extractor (`changelog-rss-mcp`)** for monitoring RSS 2.0, Atom, JSON Feed, and public GitHub releases without API tokens.
+| [**RSS, Atom, JSON Feed & Release Notes Extractor**](servers/changelog-rss-mcp/README.md) | Changelogs, Feeds & Release Monitoring | `fetch_feed_entries`, `discover_site_feeds`, `fetch_github_releases` | [Apify Store](https://apify.com/drixxpik/changelog-rss-mcp) | `feed-fetched` ($0.01), `feeds-discovered` ($0.02) |
 
 ---
 
-## Quick Start (Connect All 5 Servers at Once)
+## Quick Start (Connect All 6 Servers at Once)
 
 ### 1. Claude Code (Single Command via Apify OAuth)
 ```bash
-claude mcp add --transport http drixxpik-web-ops-suite "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp"
+claude mcp add --transport http drixxpik-web-ops-suite "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp"
 ```
 
 ### 2. Cursor / Windsurf (`mcp.json`)
@@ -41,7 +40,7 @@ Copy [`configs/cursor-standby-all.json`](configs/cursor-standby-all.json) for di
 {
   "mcpServers": {
     "drixxpik-web-ops-suite": {
-      "url": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp"
+      "url": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp"
     }
   }
 }
@@ -62,6 +61,7 @@ Use [`configs/claude-desktop-remote.json`](configs/claude-desktop-remote.json) (
 - [OpenAPI, Swagger & API Contract Extractor](servers/api-schema-mcp/README.md) — `https://drixxpik--api-schema-mcp.apify.actor/mcp` · [![OpenAPI, Swagger & API Contract Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp) ([Registry JSON](servers/api-schema-mcp/server.json))
 - [HTTP Security Headers, CSP & TLS Auditor](servers/security-headers-mcp/README.md) — `https://drixxpik--security-headers-mcp.apify.actor/mcp` · [![HTTP Security Headers, CSP & TLS Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/security-headers-mcp) ([Registry JSON](servers/security-headers-mcp/server.json))
 - [Robots.txt, Sitemap & Redirect SEO Auditor](servers/robots-sitemap-seo-mcp/README.md) — `https://drixxpik--robots-sitemap-seo-mcp.apify.actor/mcp` · [![Robots.txt, Sitemap & Redirect SEO Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/robots-sitemap-seo-mcp) ([Registry JSON](servers/robots-sitemap-seo-mcp/server.json))
+- [RSS, Atom, JSON Feed & Release Notes Extractor](servers/changelog-rss-mcp/README.md) — `https://drixxpik--changelog-rss-mcp.apify.actor/mcp` · [![RSS, Atom, JSON Feed & Release Notes Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/changelog-rss-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/changelog-rss-mcp) ([Registry JSON](servers/changelog-rss-mcp/server.json))
 
 - Machine-readable catalog: [`catalog.json`](catalog.json)
 - Ready-to-paste client configs: [`configs/`](configs/)

@@ -4,8 +4,8 @@
   "github": "https://github.com/drix93/apify-mcp-servers",
   "website": "https://drix93.github.io/apify-mcp-servers/",
   "apifyProfile": "https://apify.com/drixxpik",
-  "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp",
-  "updatedAt": "2026-12-08",
+  "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp",
+  "updatedAt": "2026-12-10",
   "servers": [
     {
       "slug": "web-audit-mcp",
@@ -164,6 +164,35 @@
       ],
       "serverJsonPath": "servers/robots-sitemap-seo-mcp/server.json",
       "iconPath": "docs/assets/robots-sitemap-seo-mcp.png"
+    },
+    {
+      "slug": "changelog-rss-mcp",
+      "registryName": "io.github.drix93/changelog-rss-mcp",
+      "title": "RSS, Atom, JSON Feed & Release Notes Extractor",
+      "category": "Changelogs, Feeds & Release Monitoring",
+      "summary": "Normalizes RSS 2.0, Atom 1.0, JSON Feed, and GitHub Releases feeds into token-counted entries with ISO-8601 dates, keyword filters, semver version tags, and breaking-change detection.",
+      "storeUrl": "https://apify.com/drixxpik/changelog-rss-mcp",
+      "standbyMcpUrl": "https://drixxpik--changelog-rss-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/changelog-rss-mcp",
+      "tools": [
+        "fetch_feed_entries",
+        "discover_site_feeds",
+        "fetch_github_releases"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "feed-fetched",
+          "title": "Feed or GitHub releases fetched",
+          "priceUsd": "$0.01"
+        },
+        {
+          "eventKey": "feeds-discovered",
+          "title": "Website feeds discovered",
+          "priceUsd": "$0.02"
+        }
+      ],
+      "serverJsonPath": "servers/changelog-rss-mcp/server.json",
+      "iconPath": "docs/assets/changelog-rss-mcp.png"
     }
   ]
 }
