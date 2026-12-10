@@ -172,6 +172,7 @@
       "category": "Changelogs, Feeds & Release Monitoring",
       "summary": "Normalizes RSS 2.0, Atom 1.0, JSON Feed, and GitHub Releases feeds into token-counted entries with ISO-8601 dates, keyword filters, semver version tags, and breaking-change detection.",
       "storeUrl": "https://apify.com/drixxpik/changelog-rss-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/changelog-rss-mcp/examples/rss-atom-changelog-feed-extractor",
       "standbyMcpUrl": "https://drixxpik--changelog-rss-mcp.apify.actor/mcp",
       "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/changelog-rss-mcp",
       "tools": [

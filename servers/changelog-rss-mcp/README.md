@@ -5,6 +5,7 @@
 Monitor blogs, product changelogs, status pages, and public GitHub repository releases in one clean, token-counted JSON structure — with ISO-8601 date normalization, semver version tags, breaking-change detection, date/keyword filters, and strict SSRF protection.
 
 - **Apify Store:** https://apify.com/drixxpik/changelog-rss-mcp
+- **Live Example / Batch Task:** [RSS, Atom & GitHub Release Notes Monitor](https://apify.com/drixxpik/changelog-rss-mcp/examples/rss-atom-changelog-feed-extractor)
 - **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/changelog-rss-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--changelog-rss-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/changelog-rss-mcp`
