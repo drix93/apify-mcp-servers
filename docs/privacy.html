@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy &amp; Data Handling Policy — Apify Remote MCP Servers (drixxpik)</title>
+  <meta name="description" content="Privacy and data handling policy for the drixxpik Remote Streamable HTTP MCP Servers and Apify Batch Actors." />
+  <link rel="canonical" href="https://drix93.github.io/apify-mcp-servers/privacy.html" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --border: #263654;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --teal: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      padding: 2.75rem 0 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3.5vw, 2.25rem); line-height: 1.2; }
+    .sub { color: var(--muted); margin: 0; }
+    main { padding: 2rem 0 3.5rem; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--accent); }
+    p, ul { margin: 0 0 0.75rem; color: var(--muted); }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    li { margin-bottom: 0.35rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Apify Remote MCP Servers (`drixxpik`)</div>
+      <h1>Privacy &amp; Data Handling Policy</h1>
+      <p class="sub">Last updated: December 13, 2026 &middot; Applies to all 8 Remote Streamable HTTP MCP endpoints and Batch Actors published by Adrian Dixon (<code>drixxpik</code> / <code>drix93</code>).</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Stateless Request Processing</h2>
+      <p>
+        Each MCP tool call (<code>extract_pdf_markdown</code>, <code>enrich_domain_profile</code>, <code>audit_webpage</code>, <code>fetch_docs_markdown</code>, <code>discover_api_specs</code>, <code>audit_security_headers</code>, <code>inspect_robots_txt</code>, <code>fetch_feed_entries</code>, and related tools) processes only the public URLs, domains, feeds, or queries supplied in that request.
+      </p>
+      <p>
+        Target documents and webpages are fetched and parsed transiently in memory inside isolated Apify container instances. The operator does not maintain any external database, analytics warehouse, or third-party data broker storing your requests or extracted outputs.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Authentication &amp; Credentials</h2>
+      <p>
+        Access to Standby MCP endpoints and Batch Actors uses Apify OAuth (<code>https://mcp.apify.com/</code>) or your personal Apify API Bearer token. Credentials and billing events are authenticated directly by the <a href="https://apify.com/privacy-policy" target="_blank" rel="noopener noreferrer">Apify Platform</a> (<a href="https://apify.com/security" target="_blank" rel="noopener noreferrer">Apify Security</a>) and are never collected or persisted by the Actor author outside Apify's runtime.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. SSRF &amp; Network Safety Controls</h2>
+      <p>
+        Before making outbound HTTP requests or following HTTP redirects, every server resolves target DNS records and blocks loopback addresses (<code>127.0.0.1</code>, <code>::1</code>), RFC 1918 private networks, CGNAT ranges, cloud metadata endpoints (<code>169.254.169.254</code>), and <code>.local</code> / <code>.internal</code> hostnames.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Retention &amp; Run Logs</h2>
+      <ul>
+        <li><strong>Standby MCP calls (`/mcp`):</strong> Executed statelessly in memory; no dataset records are written to the author's storage.</li>
+        <li><strong>Batch Actor runs:</strong> Dataset items, key-value store summaries, and execution logs belong strictly to the invoking user's own Apify account and follow your Apify account retention settings.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Contact &amp; Support</h2>
+      <p>
+        For privacy questions, takedown requests, or technical support, open an issue on <a href="https://github.com/drix93/apify-mcp-servers/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> or email <a href="mailto:drix3991@gmail.com">drix3991@gmail.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="./">Back to Apify Remote MCP Servers Showcase</a> &middot; <a href="https://apify.com/drixxpik" target="_blank" rel="noopener noreferrer">drixxpik on Apify</a> &middot; <a href="https://github.com/drix93/apify-mcp-servers" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
