@@ -1,9 +1,12 @@
 # PDF to Clean Markdown, Outline & Search (`pdf-markdown-mcp`)
 
+[![PDF to Clean Markdown, Outline & Search MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/pdf-markdown-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/pdf-markdown-mcp)
+
 Convert any public PDF URL into **clean, layout-aware, token-counted Markdown**, inspect **document metadata & Table of Contents outlines**, or run **ranked keyword/phrase searches across pages** — exposed as both a **Standby Streamable HTTP MCP Server (`/mcp`)** and a concurrent **Apify Batch Actor**.
 
 - **Apify Store:** https://apify.com/drixxpik/pdf-markdown-mcp
 - **Live Example / Batch Task:** [PDF to Clean Markdown, Outline & Search](https://apify.com/drixxpik/pdf-markdown-mcp/examples/pdf-to-llm-markdown-outline-search)
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/pdf-markdown-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--pdf-markdown-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/pdf-markdown-mcp`
 

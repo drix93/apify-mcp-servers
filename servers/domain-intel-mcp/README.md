@@ -1,9 +1,12 @@
 # Domain Tech Stack, WHOIS/RDAP & DNS Enricher (`domain-intel-mcp`)
 
+[![Domain Tech Stack, WHOIS/RDAP & DNS Enricher MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/domain-intel-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/domain-intel-mcp)
+
 Enrich any company domain or lead list with **45+ detected web technologies**, **business email provider classification (Google Workspace, Microsoft 365, Proton Mail, Fastmail)**, **SPF transactional email senders (SendGrid, Amazon SES, Mailgun, Postmark, Resend)**, **CDN & DNS providers**, **RFC 7483 RDAP WHOIS registrar & exact domain age**, and **public metadata** — exposed as both a **Standby Streamable HTTP MCP Server (`/mcp`)** and a fast concurrent **Apify Batch Actor**.
 
 - **Apify Store:** https://apify.com/drixxpik/domain-intel-mcp
 - **Live Example / Batch Task:** [Domain Tech Stack, WHOIS & DNS Enricher](https://apify.com/drixxpik/domain-intel-mcp/examples/domain-tech-stack-whois-dns-enricher)
+- **Glama Connector:** https://glama.ai/mcp/connectors/io.github.drix93/domain-intel-mcp
 - **Standby MCP Endpoint:** `https://drixxpik--domain-intel-mcp.apify.actor/mcp`
 - **Apify OAuth MCP Endpoint:** `https://mcp.apify.com/?tools=drixxpik/domain-intel-mcp`
 
