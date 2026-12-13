@@ -49,6 +49,13 @@
       "headers": {
         "Authorization": "Bearer ${input:apify_token}"
       }
+    },
+    "domain-intel-mcp": {
+      "type": "http",
+      "url": "https://drixxpik--domain-intel-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
     }
   }
 }

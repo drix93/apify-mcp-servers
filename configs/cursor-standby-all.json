@@ -35,6 +35,12 @@
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
       }
+    },
+    "domain-intel-mcp": {
+      "url": "https://drixxpik--domain-intel-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
     }
   }
 }

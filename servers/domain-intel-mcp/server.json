@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.drix93/domain-intel-mcp",
+  "title": "Domain Tech Stack, WHOIS/RDAP & DNS Enricher",
+  "description": "Enrich domains with 45+ tech stack signals, MX/SPF email providers, CDN & RDAP WHOIS age.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/drixxpik/domain-intel-mcp",
+  "repository": {
+    "url": "https://github.com/drix93/apify-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/domain-intel-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=drixxpik/domain-intel-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://drixxpik--domain-intel-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format: Bearer <YOUR_APIFY_API_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

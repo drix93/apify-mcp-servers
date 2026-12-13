@@ -4,7 +4,7 @@
   "github": "https://github.com/drix93/apify-mcp-servers",
   "website": "https://drix93.github.io/apify-mcp-servers/",
   "apifyProfile": "https://apify.com/drixxpik",
-  "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp",
+  "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp,drixxpik/domain-intel-mcp",
   "updatedAt": "2026-12-13",
   "servers": [
     {
@@ -195,6 +195,41 @@
       ],
       "serverJsonPath": "servers/changelog-rss-mcp/server.json",
       "iconPath": "docs/assets/changelog-rss-mcp.png"
+    },
+    {
+      "slug": "domain-intel-mcp",
+      "registryName": "io.github.drix93/domain-intel-mcp",
+      "title": "Domain Tech Stack, WHOIS/RDAP & DNS Enricher",
+      "category": "B2B Enrichment, Tech Stack & DNS",
+      "summary": "Enriches domains with 45+ detected web technologies, MX business email providers (Google Workspace/M365), SPF transactional senders, CDN/DNS, and RFC 7483 RDAP WHOIS registrar & age.",
+      "storeUrl": "https://apify.com/drixxpik/domain-intel-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/domain-intel-mcp/examples/domain-tech-stack-whois-dns-enricher",
+      "standbyMcpUrl": "https://drixxpik--domain-intel-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/domain-intel-mcp",
+      "tools": [
+        "enrich_domain_profile",
+        "inspect_domain_dns_and_rdap",
+        "compare_domain_batch"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "domain-enriched",
+          "title": "Domain enriched with tech stack, DNS & RDAP",
+          "priceUsd": "$0.015"
+        },
+        {
+          "eventKey": "dns-rdap-inspected",
+          "title": "Infrastructure-only DNS & RDAP WHOIS inspected",
+          "priceUsd": "$0.01"
+        },
+        {
+          "eventKey": "domain-batch-ranked",
+          "title": "Multi-domain batch comparison summary generated",
+          "priceUsd": "$0.01"
+        }
+      ],
+      "serverJsonPath": "servers/domain-intel-mcp/server.json",
+      "iconPath": "docs/assets/domain-intel-mcp.png"
     }
   ]
 }
