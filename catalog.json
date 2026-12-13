@@ -5,7 +5,7 @@
   "website": "https://drix93.github.io/apify-mcp-servers/",
   "apifyProfile": "https://apify.com/drixxpik",
   "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-13",
   "servers": [
     {
       "slug": "web-audit-mcp",
@@ -113,7 +113,8 @@
       "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/security-headers-mcp",
       "tools": [
         "audit_security_headers",
-        "audit_security_batch_summary"
+        "audit_security_batch_summary",
+        "audit_security_tls_and_dns"
       ],
       "pricingEvents": [
         {

@@ -44,6 +44,7 @@ Send JSON-RPC `POST` requests to `https://drixxpik--security-headers-mcp.apify.a
 
 - **`audit_security_headers`**: Audits a single URL for response security headers, CSP directives, cookies, CORS, TLS handshake, SPF/DMARC, and security.txt.
 - **`audit_security_batch_summary`**: Audits up to 10 domains and ranks them lowest-score first so teams spot exposed hosts fast.
+- **`audit_security_tls_and_dns`**: Inspects a domain's TLS certificate validity/expiry, DNS SPF & DMARC TXT records, and `/.well-known/security.txt` without fetching full HTTP headers.
 
 ---
 
