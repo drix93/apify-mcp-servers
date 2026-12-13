@@ -41,6 +41,12 @@
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
       }
+    },
+    "pdf-markdown-mcp": {
+      "url": "https://drixxpik--pdf-markdown-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
     }
   }
 }

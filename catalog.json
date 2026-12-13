@@ -4,7 +4,7 @@
   "github": "https://github.com/drix93/apify-mcp-servers",
   "website": "https://drix93.github.io/apify-mcp-servers/",
   "apifyProfile": "https://apify.com/drixxpik",
-  "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp,drixxpik/domain-intel-mcp",
+  "oauthBundleUrl": "https://mcp.apify.com/?tools=drixxpik/web-audit-mcp,drixxpik/docs-to-llm-mcp,drixxpik/api-schema-mcp,drixxpik/security-headers-mcp,drixxpik/robots-sitemap-seo-mcp,drixxpik/changelog-rss-mcp,drixxpik/domain-intel-mcp,drixxpik/pdf-markdown-mcp",
   "updatedAt": "2026-12-13",
   "servers": [
     {
@@ -230,6 +230,41 @@
       ],
       "serverJsonPath": "servers/domain-intel-mcp/server.json",
       "iconPath": "docs/assets/domain-intel-mcp.png"
+    },
+    {
+      "slug": "pdf-markdown-mcp",
+      "registryName": "io.github.drix93/pdf-markdown-mcp",
+      "title": "PDF to Clean Markdown, Outline & Search",
+      "category": "PDF Extraction, RAG & Search",
+      "summary": "Converts public PDFs into clean, layout-aware, token-counted Markdown with heading inference, TOC outline extraction, scanned-PDF detection, and ranked section search.",
+      "storeUrl": "https://apify.com/drixxpik/pdf-markdown-mcp",
+      "liveExampleUrl": "https://apify.com/drixxpik/pdf-markdown-mcp/examples/pdf-to-llm-markdown-outline-search",
+      "standbyMcpUrl": "https://drixxpik--pdf-markdown-mcp.apify.actor/mcp",
+      "oauthMcpUrl": "https://mcp.apify.com/?tools=drixxpik/pdf-markdown-mcp",
+      "tools": [
+        "extract_pdf_markdown",
+        "inspect_pdf_metadata_and_outline",
+        "search_pdf_sections"
+      ],
+      "pricingEvents": [
+        {
+          "eventKey": "pdf-extracted",
+          "title": "PDF converted to clean Markdown",
+          "priceUsd": "$0.02"
+        },
+        {
+          "eventKey": "pdf-inspected",
+          "title": "PDF metadata & TOC outline inspected",
+          "priceUsd": "$0.01"
+        },
+        {
+          "eventKey": "pdf-searched",
+          "title": "PDF sections keyword-searched",
+          "priceUsd": "$0.015"
+        }
+      ],
+      "serverJsonPath": "servers/pdf-markdown-mcp/server.json",
+      "iconPath": "docs/assets/pdf-markdown-mcp.png"
     }
   ]
 }
