@@ -72,14 +72,35 @@ Use [`configs/claude-desktop-remote.json`](configs/claude-desktop-remote.json) (
 
 ---
 
-## Free n8n Workflow Templates
+## Free n8n Workflow Templates & Pro Agency Pack
 
 Ready-to-import `.json` automation workflows using built-in n8n core nodes (`HTTP Request` + `HTTP Header Auth` with your Apify token):
 
+- [**Pro 6-Workflow Agency & AI Ops Pack ($24 on Gumroad)**](https://drixxpik.gumroad.com/l/n8n-agency-ai-ops-pack) — Includes all 4 free templates plus 2 private multi-Actor pipelines (`05-agency-client-full-audit-pipeline.json` and `06-ai-docs-openapi-rag-ingestor.json`) with step-by-step setup docs.
 - [**B2B Lead Domain Tech Stack, Email Provider & WHOIS Enricher**](templates/n8n/01-b2b-lead-domain-enrichment.json) (`drixxpik/domain-intel-mcp`) — Enriches company domains, scores ICP fit (`0–100`), and routes Hot/Warm leads.
 - [**Public PDF URL to Clean Token-Budgeted Markdown & RAG Chunks**](templates/n8n/02-pdf-url-to-rag-markdown-chunks.json) (`drixxpik/pdf-markdown-mcp`) — Extracts Markdown, filters scanned PDFs, and splits into ~800-token RAG chunks.
 - [**Weekly Competitor & Dependency Release Notes Monitor**](templates/n8n/03-weekly-competitor-changelog-radar.json) (`drixxpik/changelog-rss-mcp`) — Summarizes weekly GitHub Releases or RSS/Atom changelogs and flags breaking changes.
 - [**Automated Website Speed, WCAG/AODA & Security Headers Auditor**](templates/n8n/04-website-wcag-seo-security-audit.json) (`drixxpik/web-audit-mcp` + `drixxpik/security-headers-mcp`) — Combines accessibility, SEO, speed, CSP/HSTS, and TLS expiry into an executive alert summary.
+
+---
+
+## RapidAPI Edge REST APIs
+
+Prefer standard REST/JSON over MCP? Three lightweight edge APIs run on Cloudflare Workers (`BASIC` $0/mo · 150 req/mo, `PRO` $9/mo · 5,000 req/mo, `ULTRA` $29/mo · 25,000 req/mo, `MEGA` $79/mo · 100,000 req/mo):
+
+- [**Domain Tech Stack, DNS Email & RDAP Intel**](https://rapidapi.com/drix93/api/domain-tech-stack-dns-email-rdap-intel) (`/v1/domain/enrich`, `/v1/domain/dns-rdap`)
+- [**OpenAPI, Swagger & API Contract Extractor**](https://rapidapi.com/drix93/api/openapi-swagger-api-contract-extractor) (`/v1/schema/discover`, `/v1/schema/search`, `/v1/schema/endpoint`)
+- [**RSS, Atom & GitHub Releases Radar**](https://rapidapi.com/drix93/api/rss-atom-github-releases-radar) (`/v1/feeds/discover`, `/v1/feeds/parse`, `/v1/feeds/github-releases`)
+
+---
+
+## SiteScope Chrome Extension (WCAG, SEO & Security Auditor)
+
+1-click client-side Chrome extension (Manifest V3) for WCAG 2.1/2.2 & AODA accessibility, technical SEO, navigation performance timings, A+..F HTTP security headers, and tech-stack fingerprinting — with 100% local in-browser execution:
+
+- [**Chrome Web Store (In Review)**](https://chromewebstore.google.com/detail/lfdojnpiahjpjkmdiidndmebkmjkgcmj)
+- [**SiteScope Pro — White-Label Agency License ($19 Lifetime on Gumroad)**](https://drixxpik.gumroad.com/l/sitescope-pro) — Unlocks unbranded HTML/PDF agency reports, CSV/JSON exports, and 50-run history deltas (up to 5 installs).
+- [**SiteScope Privacy Policy**](https://drix93.github.io/apify-mcp-servers/sitescope-privacy.html)
 
 ---
 
