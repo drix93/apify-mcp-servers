@@ -99,5 +99,5 @@ Platform usage costs are absorbed by the Actor author.
 ## FAQ
 
 - **Does `fetch_github_releases` require a GitHub PAT token?** No — it reads public GitHub `.atom` release feeds directly without API rate-limit tokens.
-- **Does it protect against SSRF?** Yes. Loopback, RFC 1918 private networks, link-local cloud metadata IPs (169.254.169.254), and `.local`/`.internal` hosts are blocked before fetching.
+- **Does it protect against SSRF?** Yes. Strict SSRF protection enforces per-hop `redirect: 'manual'` validation, `dns.lookup(..., { all: true })` checks against loopback, RFC 1918 private networks, CGNAT, link-local cloud metadata IPs (`169.254.169.254`), IPv4-mapped IPv6, IPv6 ULA/link-local ranges, and `.local`/`.internal` hosts, plus `undici` socket-level IP pinning to prevent DNS rebinding.
 - **Which feed formats are supported?** RSS 2.0, Atom 1.0, and JSON Feed 1.0/1.1, all normalized to the same entry schema with XML namespace handling (`rss`, `atom`, `dc:creator`, `content:encoded`).

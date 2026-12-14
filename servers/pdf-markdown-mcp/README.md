@@ -99,5 +99,5 @@ Platform usage costs are absorbed by the Actor author.
 
 ## FAQ
 
-- **Does this protect against SSRF and oversized PDFs?** Yes. DNS resolution runs before connecting and across up to 5 redirect hops, blocking loopback, RFC 1918 private subnets, cloud metadata IPs (`169.254.169.254`), and `.local`/`.internal` hosts, alongside streaming size limits (default `20 MB`, hard cap `35 MB`) and `%PDF-` header checks.
+- **Does this protect against SSRF and oversized PDFs?** Yes. Per-hop `redirect: 'manual'` validation (up to 5 hops), `dns.lookup(..., { all: true })` checks against loopback, RFC 1918 private subnets, CGNAT, cloud metadata IPs (`169.254.169.254`), IPv4-mapped IPv6, IPv6 ULA/link-local ranges, and `.local`/`.internal` hosts, plus `undici` socket-level IP pinning prevent DNS rebinding alongside streaming size limits (default `20 MB`, hard cap `35 MB`) and `%PDF-` header checks.
 - **Does it perform OCR on scanned PDFs?** No — it flags image-only PDFs (`< 10` non-whitespace chars/page) with `isLikelyScanned: true` so agents know OCR is required.

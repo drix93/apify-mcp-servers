@@ -97,5 +97,5 @@ Platform usage costs are absorbed by the Actor author (`apify-actor-start` is `$
 
 ## FAQ
 
-- **Does it protect against SSRF?** Yes. Loopback, RFC 1918 private subnets, cloud metadata IPs (169.254.169.254), and .local/.internal domains are blocked before fetching.
+- **Does it protect against SSRF?** Yes. Strict SSRF protection enforces per-hop `redirect: 'manual'` validation, `dns.lookup(..., { all: true })` checks against loopback, RFC 1918 private subnets, CGNAT, cloud metadata IPs (`169.254.169.254`), IPv4-mapped IPv6, IPv6 ULA/link-local ranges, and `.local`/`.internal` domains, plus `undici` socket-level IP pinning to prevent DNS rebinding.
 - **Does it require a headless browser?** No. Fast HTTP + HTML DOM inspection completes in milliseconds without browser overhead.

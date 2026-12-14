@@ -90,4 +90,4 @@ Platform usage costs are absorbed by the Actor author (`apify-actor-start` is `$
 ## FAQ
 
 - **Which AI crawlers are checked in robots-txt mode?** It tests Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, CCBot, and wildcard * rules.
-- **Does redirect tracing validate intermediate Location targets?** Yes. Every intermediate redirect hop is SSRF-checked against private/loopback IP ranges before following.
+- **Does redirect tracing validate intermediate Location targets?** Yes. Every initial request and intermediate redirect hop enforces per-hop `redirect: 'manual'` validation, `dns.lookup(..., { all: true })` checks against loopback/RFC 1918/CGNAT/link-local/IPv6 ranges, and `undici` socket-level IP pinning to prevent DNS rebinding.

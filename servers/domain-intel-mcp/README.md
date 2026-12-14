@@ -99,5 +99,5 @@ Platform usage costs are absorbed by the Actor author.
 ## FAQ
 
 - **Are third-party API keys needed for RDAP or DNS?** No — it uses native DNS resolution and public RFC 7483 RDAP registries (`rdap.org` + Verisign `.com`/`.net` fallbacks) without external API tokens.
-- **Does it protect against SSRF?** Yes. Loopback, RFC 1918 private networks, cloud metadata endpoints (`169.254.169.254`), `.local`/`.internal` hosts, and private DNS resolutions are blocked across redirect hops.
+- **Does it protect against SSRF?** Yes. Per-hop `redirect: 'manual'` validation, `dns.lookup(..., { all: true })` checks against loopback, RFC 1918 private networks, CGNAT, cloud metadata endpoints (`169.254.169.254`), IPv4-mapped IPv6, IPv6 ULA/link-local ranges, and `.local`/`.internal` hosts, plus `undici` socket-level IP pinning prevent DNS rebinding across initial URLs and redirect hops.
 - **How fast is Batch enrichment?** Direct HTTP + native DNS/RDAP lookups run at 1–15 concurrency without headless browser overhead.
