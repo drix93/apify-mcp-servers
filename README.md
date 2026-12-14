@@ -72,6 +72,17 @@ Use [`configs/claude-desktop-remote.json`](configs/claude-desktop-remote.json) (
 
 ---
 
+## Free n8n Workflow Templates
+
+Ready-to-import `.json` automation workflows using built-in n8n core nodes (`HTTP Request` + `HTTP Header Auth` with your Apify token):
+
+- [**B2B Lead Domain Tech Stack, Email Provider & WHOIS Enricher**](templates/n8n/01-b2b-lead-domain-enrichment.json) (`drixxpik/domain-intel-mcp`) — Enriches company domains, scores ICP fit (`0–100`), and routes Hot/Warm leads.
+- [**Public PDF URL to Clean Token-Budgeted Markdown & RAG Chunks**](templates/n8n/02-pdf-url-to-rag-markdown-chunks.json) (`drixxpik/pdf-markdown-mcp`) — Extracts Markdown, filters scanned PDFs, and splits into ~800-token RAG chunks.
+- [**Weekly Competitor & Dependency Release Notes Monitor**](templates/n8n/03-weekly-competitor-changelog-radar.json) (`drixxpik/changelog-rss-mcp`) — Summarizes weekly GitHub Releases or RSS/Atom changelogs and flags breaking changes.
+- [**Automated Website Speed, WCAG/AODA & Security Headers Auditor**](templates/n8n/04-website-wcag-seo-security-audit.json) (`drixxpik/web-audit-mcp` + `drixxpik/security-headers-mcp`) — Combines accessibility, SEO, speed, CSP/HSTS, and TLS expiry into an executive alert summary.
+
+---
+
 ## Architecture & Security Guarantees
 
 - **Stateless Streamable HTTP (`/mcp`):** Every server runs in Apify Standby mode with deterministic JSON-RPC responses and zero local runtime setup.

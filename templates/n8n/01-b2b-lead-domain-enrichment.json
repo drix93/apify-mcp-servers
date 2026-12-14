@@ -1,0 +1,256 @@
+{
+  "name": "B2B Lead Domain Tech Stack, Email Provider & WHOIS Enricher (Apify)",
+  "nodes": [
+    {
+      "id": "11111111-0001-4000-8000-000000000001",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-380, -120],
+      "parameters": {
+        "content": "### How it works\nThis template enriches a list of target company domains using the Apify **Domain Tech Stack, WHOIS/RDAP & DNS Enricher** (`domain-intel-mcp`) Actor without headless browser overhead.\n\n1. **Prepare Domains:** Defines an array of company domains or URLs (`apify.com`, `shopify.com`).\n2. **Apify Enricher:** Calls Apify synchronously to detect 45+ web technologies, MX workspace email (`Google Workspace` vs `Microsoft 365`), SPF transactional senders (`SendGrid`, `Amazon SES`, `Postmark`), CDN/DNS providers, and RFC 7483 RDAP WHOIS domain age and registrar.\n3. **ICP Lead Scoring:** A Code node calculates an `icpScore` (`0-100`) and classifies leads as `Hot`, `Warm`, or `Cold`.\n4. **Route Qualified Leads:** High-scoring leads (`icpScore >= 50`) route to your CRM or webhook.\n\n### Setup\n1. Create an **HTTP Header Auth** credential in n8n named `Apify API Bearer Token` with header `Authorization` and value `Bearer YOUR_APIFY_API_TOKEN`.\n2. Attach that credential to the **Enrich Domains via Apify** node.\n3. Replace the **Send Qualified Lead Webhook** placeholder URL with your Slack, HubSpot, or CRM webhook.\n\n### Customization\nAdjust weights in **Score B2B ICP Fit** (e.g., boost points for `Shopify`, `Stripe`, `HubSpot`, or `domainAgeDays > 365`), or swap the Manual Trigger for a Google Sheets or CRM trigger.",
+        "height": 480,
+        "width": 440,
+        "color": 3
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000002",
+      "name": "Stage 1: Input & Apify Enrichment",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, -120],
+      "parameters": {
+        "content": "## Stage 1: Prepare & Enrich\nSends your domain batch to `drixxpik~domain-intel-mcp` and waits for structured JSON records.",
+        "height": 140,
+        "width": 640,
+        "color": 4
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000003",
+      "name": "Stage 2: Score & Route Leads",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [840, -120],
+      "parameters": {
+        "content": "## Stage 2: ICP Scoring & Routing\nScores workspace mail, commerce/payment stack, and domain age before routing Hot/Warm leads.",
+        "height": 140,
+        "width": 660,
+        "color": 6
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000004",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 120],
+      "parameters": {}
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000005",
+      "name": "Set Target Domains",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 120],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-domains",
+              "name": "domains",
+              "value": "={{ [\"apify.com\", \"shopify.com\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "assign-mode",
+              "name": "mode",
+              "value": "full",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000006",
+      "name": "Enrich Domains via Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [600, 120],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/drixxpik~domain-intel-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: $json.mode || 'full', domains: $json.domains, includeRdap: true, concurrency: 5, timeoutMs: 15000 }) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "responseFormat": "json"
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify API Bearer Token"
+        }
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000007",
+      "name": "Score B2B ICP Fit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [860, 120],
+      "parameters": {
+        "jsCode": "const results = [];\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  if (d.error) {\n    results.push({ json: { domain: d.domain, icpScore: 0, icpTier: 'Error', error: d.error } });\n    continue;\n  }\n  const techs = Array.isArray(d.technologies) ? d.technologies : [];\n  let score = 15;\n  const reasons = [];\n  if (d.emailProvider === 'Google Workspace' || d.emailProvider === 'Microsoft 365') {\n    score += 20;\n    reasons.push(`Workspace email: ${d.emailProvider}`);\n  }\n  const highIntentTech = ['Shopify', 'Stripe', 'HubSpot', 'Salesforce', 'Klaviyo', 'Cloudflare', 'Next.js'];\n  const matched = highIntentTech.filter((t) => techs.includes(t));\n  if (matched.length > 0) {\n    score += Math.min(35, matched.length * 10);\n    reasons.push(`Key stack: ${matched.join(', ')}`);\n  }\n  if (typeof d.domainAgeDays === 'number' && d.domainAgeDays >= 365) {\n    score += 15;\n    reasons.push(`Established domain (${d.domainAgeDays}d)`);\n  }\n  if (Array.isArray(d.transactionalEmail) && d.transactionalEmail.length > 0) {\n    score += 15;\n    reasons.push(`SPF senders: ${d.transactionalEmail.join(', ')}`);\n  }\n  score = Math.min(100, score);\n  const icpTier = score >= 70 ? 'Hot' : score >= 50 ? 'Warm' : 'Cold';\n  results.push({\n    json: {\n      domain: d.domain,\n      siteTitle: d.siteTitle || null,\n      icpScore: score,\n      icpTier,\n      emailProvider: d.emailProvider || null,\n      transactionalEmail: d.transactionalEmail || [],\n      cdnOrHost: d.cdnOrHost || null,\n      registrar: d.registrar || null,\n      domainAgeDays: d.domainAgeDays ?? null,\n      technologies: techs,\n      summaryLine: `${d.domain} [${icpTier} ${score}/100] - ${reasons.join(' | ')}`,\n      enrichedAt: d.enrichedAt || new Date().toISOString()\n    }\n  });\n}\nreturn results;"
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000008",
+      "name": "Filter Qualified Leads",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1100, 120],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-icp-50",
+              "leftValue": "={{ $json.icpScore }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000009",
+      "name": "Send Qualified Lead Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1360, 40],
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/webhooks/qualified-leads",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "11111111-0001-4000-8000-000000000010",
+      "name": "Archive Low-Fit Leads",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1360, 220],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-status",
+              "name": "routingStatus",
+              "value": "archived_low_fit",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Target Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Target Domains": {
+      "main": [
+        [
+          {
+            "node": "Enrich Domains via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Domains via Apify": {
+      "main": [
+        [
+          {
+            "node": "Score B2B ICP Fit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score B2B ICP Fit": {
+      "main": [
+        [
+          {
+            "node": "Filter Qualified Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Qualified Leads": {
+      "main": [
+        [
+          {
+            "node": "Send Qualified Lead Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Archive Low-Fit Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

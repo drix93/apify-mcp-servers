@@ -1,0 +1,318 @@
+{
+  "name": "Automated Website Speed, WCAG/AODA & Security Headers Auditor (Apify)",
+  "nodes": [
+    {
+      "id": "44444444-0004-4000-8000-000000000001",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-380, -140],
+      "parameters": {
+        "content": "### How it works\nRuns two fast, deterministic Apify auditors in parallel on your target website URLs—**Website Speed, SEO & WCAG/AODA Auditor** (`web-audit-mcp`) and **HTTP Security Headers, CSP & TLS Auditor** (`security-headers-mcp`)—merges both reports, and triggers an alert whenever accessibility, SEO, performance, or security posture falls below threshold.\n\n1. **Input URLs:** Define target URLs in **Set Target URLs**.\n2. **Parallel Audits:** Fetches WCAG/SEO/speed scores + top-3 plain-English fixes alongside HSTS/CSP/TLS expiry/SPF/DMARC security grades (`A+` to `F`).\n3. **Merge & Summarize:** Combines both JSON payloads into an `executiveSummaryMarkdown` and sets `needsUrgentAttention`.\n\n### Setup\n1. Create an **HTTP Header Auth** credential named `Apify API Bearer Token` (`Authorization: Bearer YOUR_APIFY_API_TOKEN`) and attach it to both Apify HTTP nodes.\n2. Update **Send Urgent Audit Alert** with your Slack, Teams, or email webhook.\n\n### Customization\nAdjust the score thresholds (`scores.overall < 80` or `score < 70`) inside **Build Unified Audit Summary**, or replace the Manual Trigger with a weekly Schedule Trigger.",
+        "height": 500,
+        "width": 440,
+        "color": 3
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000002",
+      "name": "Stage 1: Parallel Apify Audits",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, -140],
+      "parameters": {
+        "content": "## Stage 1: Parallel Audits\nRuns WCAG/SEO/Performance and Security Headers/TLS/DNS checks simultaneously.",
+        "height": 140,
+        "width": 660,
+        "color": 4
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000003",
+      "name": "Stage 2: Combine & Alert",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [860, -140],
+      "parameters": {
+        "content": "## Stage 2: Merge, Grade & Alert\nBuilds an executive summary and alerts only when urgent defects or low grades occur.",
+        "height": 140,
+        "width": 860,
+        "color": 5
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000004",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 120],
+      "parameters": {}
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000005",
+      "name": "Set Target URLs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 120],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-audit-urls",
+              "name": "urls",
+              "value": "={{ [\"https://example.com\"] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000006",
+      "name": "Audit Speed, SEO & WCAG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [620, 20],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/drixxpik~web-audit-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: $json.urls, timeoutMs: 15000 }) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "responseFormat": "json"
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify API Bearer Token"
+        }
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000007",
+      "name": "Audit Security Headers & TLS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [620, 220],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/drixxpik~security-headers-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: $json.urls, includeTlsAndDns: true, timeoutMs: 15000 }) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "responseFormat": "json"
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify API Bearer Token"
+        }
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000008",
+      "name": "Merge Audit Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [880, 120],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000009",
+      "name": "Build Unified Audit Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 120],
+      "parameters": {
+        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const webScores = d.scores || {};\n  const secScore = typeof d.score === 'number' ? d.score : null;\n  const secGrade = d.grade || 'N/A';\n  const topWebFixes = Array.isArray(d.plainEnglishTop3) ? d.plainEnglishTop3 : [];\n  const topSecFixes = Array.isArray(d.topRecommendations) ? d.topRecommendations : [];\n  const tlsDays = d.tls && typeof d.tls.daysRemaining === 'number' ? d.tls.daysRemaining : null;\n  const overallWeb = typeof webScores.overall === 'number' ? webScores.overall : null;\n  const needsUrgentAttention = Boolean(\n    d.error ||\n    (overallWeb !== null && overallWeb < 80) ||\n    (secScore !== null && secScore < 70) ||\n    (tlsDays !== null && tlsDays < 14)\n  );\n  const summary = [\n    `### Audit Report: ${d.finalUrl || d.url}`,\n    `- **Web Overall:** ${overallWeb ?? 'N/A'}/100 (A11y: ${webScores.accessibility ?? 'N/A'}, Perf: ${webScores.performance ?? 'N/A'}, SEO: ${webScores.seo ?? 'N/A'})`,\n    `- **Security Grade:** ${secGrade} (${secScore ?? 'N/A'}/100) | TLS days left: ${tlsDays ?? 'N/A'}`,\n    topWebFixes.length ? `- **Top Web/WCAG Fixes:** ${topWebFixes.join(' ; ')}` : null,\n    topSecFixes.length ? `- **Top Security Fixes:** ${topSecFixes.slice(0, 3).join(' ; ')}` : null\n  ].filter(Boolean).join('\\n');\n  out.push({\n    json: {\n      url: d.finalUrl || d.url,\n      needsUrgentAttention,\n      webScores,\n      securityGrade: secGrade,\n      securityScore: secScore,\n      tlsDaysRemaining: tlsDays,\n      topWebFixes,\n      topSecurityFixes: topSecFixes,\n      executiveSummaryMarkdown: summary\n    }\n  });\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000010",
+      "name": "Check Urgent Attention Needed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1340, 120],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-urgent",
+              "leftValue": "={{ $json.needsUrgentAttention }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000011",
+      "name": "Send Urgent Audit Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1580, 40],
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/webhooks/site-audit-alerts",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "44444444-0004-4000-8000-000000000012",
+      "name": "Log Passing Audit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1580, 220],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-audit-ok",
+              "name": "auditStatus",
+              "value": "passed_thresholds",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Target URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Target URLs": {
+      "main": [
+        [
+          {
+            "node": "Audit Speed, SEO & WCAG",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Audit Security Headers & TLS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit Speed, SEO & WCAG": {
+      "main": [
+        [
+          {
+            "node": "Merge Audit Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit Security Headers & TLS": {
+      "main": [
+        [
+          {
+            "node": "Merge Audit Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Audit Results": {
+      "main": [
+        [
+          {
+            "node": "Build Unified Audit Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Unified Audit Summary": {
+      "main": [
+        [
+          {
+            "node": "Check Urgent Attention Needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Urgent Attention Needed": {
+      "main": [
+        [
+          {
+            "node": "Send Urgent Audit Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Passing Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

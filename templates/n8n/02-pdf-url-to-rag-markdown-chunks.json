@@ -1,0 +1,251 @@
+{
+  "name": "Public PDF URL to Clean Token-Budgeted Markdown & RAG Chunks (Apify)",
+  "nodes": [
+    {
+      "id": "22222222-0002-4000-8000-000000000001",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-380, -120],
+      "parameters": {
+        "content": "### How it works\nThis workflow fetches public PDF URLs, converts them into layout-aware Markdown with Apify **PDF to Clean Markdown, Outline & Search** (`pdf-markdown-mcp`), skips image-only scanned files safely, and splits clean Markdown into ~800-token chunks for vector databases.\n\n1. **Input URLs:** Provide one or more public PDF links.\n2. **Apify PDF Extraction:** Infers headings from font ratios, strips repeated running headers/footers, de-hyphenates wrapped words, and bounds length by `maxTokens`.\n3. **Scan Guard:** Routes `isLikelyScanned: true` files aside instead of polluting your vector index with empty text.\n4. **RAG Chunking:** Splits Markdown cleanly by page markers and headings into ready-to-embed JSON chunks.\n\n### Setup\n1. Create an **HTTP Header Auth** credential named `Apify API Bearer Token` (`Authorization: Bearer YOUR_APIFY_API_TOKEN`) and select it on **Extract PDF Markdown via Apify**.\n2. Replace **Upsert Vector Chunks Webhook** URL with your Pinecone, Qdrant, Supabase pgvector, or Notion endpoint.\n\n### Customization\nChange `maxPages`, `maxTokens`, or `targetChunkTokens` (`800` default) in the **Chunk Markdown for RAG** Code node to fit your embedding model.",
+        "height": 480,
+        "width": 440,
+        "color": 3
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000002",
+      "name": "Stage 1: Fetch & Extract PDF",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, -120],
+      "parameters": {
+        "content": "## Stage 1: PDF Extraction\nConverts public PDFs cleanly with SSRF filtering and repeated header/footer stripping.",
+        "height": 140,
+        "width": 640,
+        "color": 4
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000003",
+      "name": "Stage 2: Scan Check & Chunking",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [840, -120],
+      "parameters": {
+        "content": "## Stage 2: Quality Check & RAG Chunking\nFilters out scanned image PDFs and emits structured ~800-token chunks with metadata.",
+        "height": 140,
+        "width": 720,
+        "color": 5
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000004",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 120],
+      "parameters": {}
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000005",
+      "name": "Set PDF Input URLs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 120],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-pdf-urls",
+              "name": "urls",
+              "value": "={{ [\"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf\"] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000006",
+      "name": "Extract PDF Markdown via Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [600, 120],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/drixxpik~pdf-markdown-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'extract', urls: $json.urls, startPage: 1, maxPages: 30, maxTokens: 16000, includePageMarkers: true, stripHeadersFooters: true, timeoutMs: 20000 }) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "responseFormat": "json"
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify API Bearer Token"
+        }
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000007",
+      "name": "Check Selectable Text",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [860, 120],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-not-scanned",
+              "leftValue": "={{ !$json.isLikelyScanned && Boolean($json.markdown) && !$json.error }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000008",
+      "name": "Chunk Markdown for RAG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 40],
+      "parameters": {
+        "jsCode": "const targetChunkTokens = 800;\nconst maxChars = targetChunkTokens * 4;\nconst chunksOut = [];\n\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const md = String(d.markdown || '').trim();\n  if (!md) continue;\n\n  const sections = md.split(/(?=^#{1,2}\\s)/m).map((s) => s.trim()).filter(Boolean);\n  const rawChunks = [];\n  let buf = '';\n\n  for (const sec of sections) {\n    if (buf && (buf.length + sec.length + 2) > maxChars) {\n      rawChunks.push(buf.trim());\n      buf = sec;\n    } else {\n      buf = buf ? `${buf}\\n\\n${sec}` : sec;\n    }\n  }\n  if (buf.trim()) rawChunks.push(buf.trim());\n\n  const totalChunks = rawChunks.length;\n  rawChunks.forEach((text, idx) => {\n    chunksOut.push({\n      json: {\n        url: d.url,\n        title: d.title || null,\n        author: d.author || null,\n        pageCount: d.pageCount ?? null,\n        chunkIndex: idx,\n        totalChunks,\n        estimatedTokens: Math.ceil(text.length / 4),\n        text\n      }\n    });\n  });\n}\nreturn chunksOut;"
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000009",
+      "name": "Upsert Vector Chunks Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1380, 40],
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/webhooks/vector-upsert",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "22222222-0002-4000-8000-000000000010",
+      "name": "Flag Scanned or Empty PDF",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1120, 240],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-ocr-needed",
+              "name": "status",
+              "value": "ocr_required_or_failed",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set PDF Input URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set PDF Input URLs": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF Markdown via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF Markdown via Apify": {
+      "main": [
+        [
+          {
+            "node": "Check Selectable Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Selectable Text": {
+      "main": [
+        [
+          {
+            "node": "Chunk Markdown for RAG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag Scanned or Empty PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chunk Markdown for RAG": {
+      "main": [
+        [
+          {
+            "node": "Upsert Vector Chunks Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

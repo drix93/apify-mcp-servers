@@ -1,0 +1,268 @@
+{
+  "name": "Weekly Competitor & Dependency Release Notes Monitor (Apify)",
+  "nodes": [
+    {
+      "id": "33333333-0003-4000-8000-000000000001",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-380, -120],
+      "parameters": {
+        "content": "### How it works\nRuns automatically every Monday morning to monitor competitor product changelogs or open-source dependencies using the Apify **RSS, Atom, JSON Feed & Release Notes Extractor** (`changelog-rss-mcp`).\n\n1. **Weekly Schedule & Sources:** Triggers Mondays at 09:00 and passes `urls` (GitHub `owner/repo` slugs or RSS/Atom/JSON Feed URLs).\n2. **Apify Feed Fetcher:** Normalizes releases with ISO-8601 `publishedAt` dates, extracted semver `versionTag`s, and `hasBreakingChange` flags—no GitHub PAT needed.\n3. **7-Day Digest Builder:** Filters releases from the past 7 days and compiles a crisp Markdown summary highlighting breaking changes.\n4. **Send Alert:** Posts the digest only when new releases exist.\n\n### Setup\n1. Create an **HTTP Header Auth** credential named `Apify API Bearer Token` (`Authorization: Bearer YOUR_APIFY_API_TOKEN`) on **Fetch Releases via Apify**.\n2. Replace **Send Release Digest Webhook** URL with your Slack, Discord, or email endpoint.\n\n### Customization\nSwitch `mode` in **Set Monitored Repositories** from `github-releases` to `feed` to monitor SaaS changelog RSS/Atom/JSON Feeds instead.",
+        "height": 480,
+        "width": 440,
+        "color": 3
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000002",
+      "name": "Stage 1: Schedule & Feed Extraction",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, -120],
+      "parameters": {
+        "content": "## Stage 1: Schedule & Fetch\nQueries public GitHub `.atom` release feeds or RSS/Atom URLs via `drixxpik~changelog-rss-mcp`.",
+        "height": 140,
+        "width": 640,
+        "color": 4
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000003",
+      "name": "Stage 2: Filter & Alert",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [840, -120],
+      "parameters": {
+        "content": "## Stage 2: 7-Day Filter & Notification\nHighlights breaking changes (`hasBreakingChange`) and suppresses empty weeks.",
+        "height": 140,
+        "width": 680,
+        "color": 6
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000004",
+      "name": "Weekly Monday Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 120],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000005",
+      "name": "Set Monitored Repositories",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [380, 120],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-repos",
+              "name": "urls",
+              "value": "={{ [\"apify/apify-sdk-js\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "assign-feed-mode",
+              "name": "mode",
+              "value": "github-releases",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000006",
+      "name": "Fetch Releases via Apify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [600, 120],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/drixxpik~changelog-rss-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: $json.mode || 'github-releases', urls: $json.urls, limit: 10 }) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "responseFormat": "json"
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify API Bearer Token"
+        }
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000007",
+      "name": "Build Weekly Release Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [860, 120],
+      "parameters": {
+        "jsCode": "const cutoffMs = Date.now() - 7 * 24 * 60 * 60 * 1000;\nconst recentEntries = [];\nlet breakingCount = 0;\n\nfor (const item of $input.all()) {\n  const feed = item.json || {};\n  const feedTitle = feed.title || feed.feedUrl || 'Feed';\n  const entries = Array.isArray(feed.entries) ? feed.entries : [];\n  for (const entry of entries) {\n    const ts = entry.publishedAt ? Date.parse(entry.publishedAt) : NaN;\n    if (!Number.isFinite(ts) || ts >= cutoffMs) {\n      if (entry.hasBreakingChange) breakingCount++;\n      recentEntries.push({\n        feedTitle,\n        title: entry.title || 'Untitled release',\n        versionTag: entry.versionTag || null,\n        hasBreakingChange: Boolean(entry.hasBreakingChange),\n        publishedAt: entry.publishedAt || null,\n        url: entry.url || feed.feedUrl || null,\n        summary: String(entry.summaryText || '').slice(0, 240)\n      });\n    }\n  }\n}\n\nconst lines = recentEntries.map((r) => {\n  const flag = r.hasBreakingChange ? '[BREAKING] ' : '';\n  const ver = r.versionTag ? ` (v${r.versionTag})` : '';\n  return `- ${flag}**${r.feedTitle}**: ${r.title}${ver} (${r.publishedAt || 'recent'}) -> ${r.url}`;\n});\n\nreturn [{\n  json: {\n    hasNewReleases: recentEntries.length > 0,\n    releaseCount: recentEntries.length,\n    breakingCount,\n    digestMarkdown: lines.length > 0 ? `### Weekly Release Digest\\n\\n${lines.join('\\n')}` : 'No new releases in the last 7 days.',\n    entries: recentEntries\n  }\n}];"
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000008",
+      "name": "Check for New Releases",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1100, 120],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-has-releases",
+              "leftValue": "={{ $json.hasNewReleases }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000009",
+      "name": "Send Release Digest Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1360, 40],
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/webhooks/release-alerts",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.digestMarkdown, breakingCount: $json.breakingCount, releaseCount: $json.releaseCount }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "33333333-0003-4000-8000-000000000010",
+      "name": "No New Releases This Week",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1360, 220],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-quiet-week",
+              "name": "status",
+              "value": "no_new_releases",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Weekly Monday Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Monitored Repositories",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Monitored Repositories": {
+      "main": [
+        [
+          {
+            "node": "Fetch Releases via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Releases via Apify": {
+      "main": [
+        [
+          {
+            "node": "Build Weekly Release Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Weekly Release Digest": {
+      "main": [
+        [
+          {
+            "node": "Check for New Releases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for New Releases": {
+      "main": [
+        [
+          {
+            "node": "Send Release Digest Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Releases This Week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
