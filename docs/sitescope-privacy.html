@@ -88,14 +88,14 @@
       <ul>
         <li><code>activeTab</code> &amp; <code>scripting</code>: Used strictly when you open SiteScope to inspect the active tab's DOM, computed contrast styles, performance timings, and same-origin HTTP response headers.</li>
         <li><code>storage</code>: Stores your optional agency branding (agency name, logo image, colors), local audit score history, and local license status in <code>chrome.storage.local</code> inside your browser profile.</li>
-        <li><code>https://api.lemonsqueezy.com/*</code>: Used only if you activate a Pro license key so the extension's service worker can verify license validity with Lemon Squeezy.</li>
+        <li><code>https://api.gumroad.com/*</code>: Used only if you activate a Pro license key so the extension's service worker can verify license validity with Gumroad's public License Verification API.</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>3. Optional Pro License Verification (Lemon Squeezy)</h2>
+      <h2>3. Optional Pro License Verification (Gumroad)</h2>
       <p>
-        If you stay on the Free tier, SiteScope makes zero external network requests beyond Chrome's local active tab. If you enter a SiteScope Pro license key, the extension sends only your license key and a random anonymous install identifier (e.g. <code>SiteScope-Chrome-xxxxxxxx</code>) to Lemon Squeezy's official License API (<code>api.lemonsqueezy.com</code>) to activate, validate, or deactivate your seat. Payment checkout and billing details are handled directly by <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener noreferrer">Lemon Squeezy</a>.
+        If you stay on the Free tier, SiteScope makes zero external network requests beyond Chrome's local active tab. If you enter a SiteScope Pro license key, the extension sends only your license key and the extension's Gumroad product ID to Gumroad's official License API (<code>api.gumroad.com/v2/licenses/verify</code>) to verify your purchase status. Payment checkout and billing details are handled directly by <a href="https://gumroad.com/privacy" target="_blank" rel="noopener noreferrer">Gumroad</a>.
       </p>
     </section>
 
@@ -109,7 +109,7 @@
     <section class="card">
       <h2>5. Contact &amp; Data Deletion</h2>
       <p>
-        All locally stored branding, history, and license state can be deleted at any time using the <em>Clear History</em> / <em>Deactivate Seat</em> buttons inside SiteScope or by uninstalling the extension. For questions or support, email <a href="mailto:drix3991@gmail.com">drix3991@gmail.com</a>.
+        All locally stored branding, history, and license state can be deleted at any time using the <em>Clear History</em> / <em>Deactivate on Device</em> buttons inside SiteScope or by uninstalling the extension. For questions or support, email <a href="mailto:drix3991@gmail.com">drix3991@gmail.com</a>.
       </p>
     </section>
   </main>
