@@ -107,5 +107,5 @@ Prefer standard REST/JSON over MCP? Three lightweight edge APIs run on Cloudflar
 ## Architecture & Security Guarantees
 
 - **Stateless Streamable HTTP (`/mcp`):** Every server runs in Apify Standby mode with deterministic JSON-RPC responses and zero local runtime setup.
-- **Strict SSRF Protection:** All URLs and redirect `Location` hops resolve DNS first and block loopback (`127.0.0.1`, `::1`), RFC 1918 private networks, link-local cloud metadata IPs (`169.254.169.254`), `.local`, and `.internal` hosts.
+- **Zero-TOCTOU SSRF Protection:** Every server uses `redirect: "manual"` with per-hop validation, resolves all A/AAAA records via `dns.lookup(..., { all: true })` (blocking loopback, RFC 1918, CGNAT `100.64.0.0/10`, link-local/metadata `169.254.169.254`, IPv4-mapped IPv6, and decimal/octal/hex obfuscated hosts), and pins the verified IP at the `undici` socket / `tls.connect` layer to prevent DNS rebinding.
 - **LLM Token Budgeting:** Docs and schema tools strip UI chrome and bound output payload size with `estimatedTokens` counters and cycle-safe `$ref` expansion.
