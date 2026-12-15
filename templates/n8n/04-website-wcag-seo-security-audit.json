@@ -75,6 +75,7 @@
       "name": "Audit Speed, SEO & WCAG",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
       "position": [620, 20],
       "parameters": {
         "method": "POST",
@@ -103,6 +104,7 @@
       "name": "Audit Security Headers & TLS",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
       "position": [620, 220],
       "parameters": {
         "method": "POST",
@@ -145,7 +147,7 @@
       "typeVersion": 2,
       "position": [1120, 120],
       "parameters": {
-        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const webScores = d.scores || {};\n  const secScore = typeof d.score === 'number' ? d.score : null;\n  const secGrade = d.grade || 'N/A';\n  const topWebFixes = Array.isArray(d.plainEnglishTop3) ? d.plainEnglishTop3 : [];\n  const topSecFixes = Array.isArray(d.topRecommendations) ? d.topRecommendations : [];\n  const tlsDays = d.tls && typeof d.tls.daysRemaining === 'number' ? d.tls.daysRemaining : null;\n  const overallWeb = typeof webScores.overall === 'number' ? webScores.overall : null;\n  const needsUrgentAttention = Boolean(\n    d.error ||\n    (overallWeb !== null && overallWeb < 80) ||\n    (secScore !== null && secScore < 70) ||\n    (tlsDays !== null && tlsDays < 14)\n  );\n  const summary = [\n    `### Audit Report: ${d.finalUrl || d.url}`,\n    `- **Web Overall:** ${overallWeb ?? 'N/A'}/100 (A11y: ${webScores.accessibility ?? 'N/A'}, Perf: ${webScores.performance ?? 'N/A'}, SEO: ${webScores.seo ?? 'N/A'})`,\n    `- **Security Grade:** ${secGrade} (${secScore ?? 'N/A'}/100) | TLS days left: ${tlsDays ?? 'N/A'}`,\n    topWebFixes.length ? `- **Top Web/WCAG Fixes:** ${topWebFixes.join(' ; ')}` : null,\n    topSecFixes.length ? `- **Top Security Fixes:** ${topSecFixes.slice(0, 3).join(' ; ')}` : null\n  ].filter(Boolean).join('\\n');\n  out.push({\n    json: {\n      url: d.finalUrl || d.url,\n      needsUrgentAttention,\n      webScores,\n      securityGrade: secGrade,\n      securityScore: secScore,\n      tlsDaysRemaining: tlsDays,\n      topWebFixes,\n      topSecurityFixes: topSecFixes,\n      executiveSummaryMarkdown: summary\n    }\n  });\n}\nreturn out;"
+        "jsCode": "const out = [];\nfor (const item of $input.all()) {\n  try {\n    const d = item.json || {};\n    const webScores = d.scores || {};\n    const secScore = typeof d.score === 'number' ? d.score : null;\n    const secGrade = d.grade || 'N/A';\n    const topWebFixes = Array.isArray(d.plainEnglishTop3) ? d.plainEnglishTop3 : [];\n    const topSecFixes = Array.isArray(d.topRecommendations) ? d.topRecommendations : [];\n    const tlsDays = d.tls && typeof d.tls.daysUntilExpiry === 'number'\n      ? d.tls.daysUntilExpiry\n      : (d.tls && typeof d.tls.daysRemaining === 'number' ? d.tls.daysRemaining : null);\n    const overallWeb = typeof webScores.overall === 'number' ? webScores.overall : null;\n    const needsUrgentAttention = Boolean(\n      d.error ||\n      (overallWeb !== null && overallWeb < 80) ||\n      (secScore !== null && secScore < 70) ||\n      (tlsDays !== null && tlsDays < 14)\n    );\n    const summary = [\n      `### Audit Report: ${d.finalUrl || d.url}`,\n      `- **Web Overall:** ${overallWeb ?? 'N/A'}/100 (A11y: ${webScores.accessibility ?? 'N/A'}, Perf: ${webScores.performance ?? 'N/A'}, SEO: ${webScores.seo ?? 'N/A'})`,\n      `- **Security Grade:** ${secGrade} (${secScore ?? 'N/A'}/100) | TLS days left: ${tlsDays ?? 'N/A'}`,\n      topWebFixes.length ? `- **Top Web/WCAG Fixes:** ${topWebFixes.join(' ; ')}` : null,\n      topSecFixes.length ? `- **Top Security Fixes:** ${topSecFixes.slice(0, 3).join(' ; ')}` : null\n    ].filter(Boolean).join('\\n');\n    out.push({\n      json: {\n        url: d.finalUrl || d.url,\n        needsUrgentAttention,\n        webScores,\n        securityGrade: secGrade,\n        securityScore: secScore,\n        tlsDaysRemaining: tlsDays,\n        topWebFixes,\n        topSecurityFixes: topSecFixes,\n        executiveSummaryMarkdown: summary\n      }\n    });\n  } catch (err) {\n    out.push({\n      json: {\n        url: item?.json?.url || 'unknown',\n        needsUrgentAttention: true,\n        error: String(err?.message || err),\n        executiveSummaryMarkdown: `### Audit Error: ${item?.json?.url || 'unknown'}\\n- ${String(err?.message || err)}`\n      }\n    });\n  }\n}\nreturn out;"
       }
     },
     {

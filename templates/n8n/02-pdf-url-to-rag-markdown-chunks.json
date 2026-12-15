@@ -75,6 +75,7 @@
       "name": "Extract PDF Markdown via Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
       "position": [600, 120],
       "parameters": {
         "method": "POST",
@@ -115,7 +116,7 @@
           "conditions": [
             {
               "id": "cond-not-scanned",
-              "leftValue": "={{ !$json.isLikelyScanned && Boolean($json.markdown) && !$json.error }}",
+              "leftValue": "={{ !$json.isLikelyScanned && !$json.error && typeof $json.markdown === 'string' && $json.markdown.replace(/^#+\\s*Page\\s+\\d+\\s*$/gm, '').replace(/\\s+/g, '').length >= Math.max(40, ($json.extractedPages || 1) * 25) }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -136,7 +137,7 @@
       "typeVersion": 2,
       "position": [1120, 40],
       "parameters": {
-        "jsCode": "const targetChunkTokens = 800;\nconst maxChars = targetChunkTokens * 4;\nconst chunksOut = [];\n\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const md = String(d.markdown || '').trim();\n  if (!md) continue;\n\n  const sections = md.split(/(?=^#{1,2}\\s)/m).map((s) => s.trim()).filter(Boolean);\n  const rawChunks = [];\n  let buf = '';\n\n  for (const sec of sections) {\n    if (buf && (buf.length + sec.length + 2) > maxChars) {\n      rawChunks.push(buf.trim());\n      buf = sec;\n    } else {\n      buf = buf ? `${buf}\\n\\n${sec}` : sec;\n    }\n  }\n  if (buf.trim()) rawChunks.push(buf.trim());\n\n  const totalChunks = rawChunks.length;\n  rawChunks.forEach((text, idx) => {\n    chunksOut.push({\n      json: {\n        url: d.url,\n        title: d.title || null,\n        author: d.author || null,\n        pageCount: d.pageCount ?? null,\n        chunkIndex: idx,\n        totalChunks,\n        estimatedTokens: Math.ceil(text.length / 4),\n        text\n      }\n    });\n  });\n}\nreturn chunksOut;"
+        "jsCode": "const targetChunkTokens = 800;\nconst maxChars = targetChunkTokens * 4;\nconst chunksOut = [];\n\nfunction splitOversizedUnit(text, limit) {\n  if (text.length <= limit) return [text];\n  const out = [];\n  const paragraphs = text.split(/\\n\\n+/).map((p) => p.trim()).filter(Boolean);\n  let buf = '';\n  const pushWordSplit = (para) => {\n    const words = para.split(/\\s+/).filter(Boolean);\n    let cur = '';\n    for (const w of words) {\n      if (w.length > limit) {\n        if (cur) { out.push(cur); cur = ''; }\n        for (let i = 0; i < w.length; i += limit) {\n          out.push(w.slice(i, i + limit));\n        }\n      } else if (cur && cur.length + w.length + 1 > limit) {\n        out.push(cur);\n        cur = w;\n      } else {\n        cur = cur ? `${cur} ${w}` : w;\n      }\n    }\n    if (cur) out.push(cur);\n  };\n  for (const para of paragraphs) {\n    if (para.length > limit) {\n      if (buf) { out.push(buf); buf = ''; }\n      pushWordSplit(para);\n    } else if (buf && buf.length + para.length + 2 > limit) {\n      out.push(buf);\n      buf = para;\n    } else {\n      buf = buf ? `${buf}\\n\\n${para}` : para;\n    }\n  }\n  if (buf) out.push(buf);\n  return out;\n}\n\nfor (const item of $input.all()) {\n  try {\n    const d = item.json || {};\n    if (d.error || d.isLikelyScanned) continue;\n    const md = String(d.markdown || '').trim();\n    if (!md) continue;\n\n    const sections = md\n      .split(/(?=^#{1,2}\\s)/m)\n      .map((s) => s.trim())\n      .filter((sec) => sec && sec.replace(/^#+\\s*Page\\s+\\d+\\s*/i, '').trim().length >= 20);\n    if (sections.length === 0) continue;\n\n    const units = [];\n    for (const sec of sections) {\n      if (sec.length > maxChars) {\n        units.push(...splitOversizedUnit(sec, maxChars));\n      } else {\n        units.push(sec);\n      }\n    }\n\n    const rawChunks = [];\n    let buf = '';\n    for (const unit of units) {\n      if (buf && (buf.length + unit.length + 2) > maxChars) {\n        rawChunks.push(buf.trim());\n        buf = unit;\n      } else {\n        buf = buf ? `${buf}\\n\\n${unit}` : unit;\n      }\n    }\n    if (buf.trim()) rawChunks.push(buf.trim());\n\n    const totalChunks = rawChunks.length;\n    rawChunks.forEach((text, idx) => {\n      chunksOut.push({\n        json: {\n          url: d.url,\n          title: d.title || null,\n          author: d.author || null,\n          pageCount: d.pageCount ?? null,\n          chunkIndex: idx,\n          totalChunks,\n          estimatedTokens: Math.ceil(text.length / 4),\n          text\n        }\n      });\n    });\n  } catch {\n    continue;\n  }\n}\nreturn chunksOut;"
       }
     },
     {
