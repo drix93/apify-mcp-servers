@@ -98,7 +98,7 @@ Prefer standard REST/JSON over MCP? Three lightweight edge APIs run on Cloudflar
 
 1-click client-side Chrome extension (Manifest V3) for WCAG 2.1/2.2 & AODA accessibility, technical SEO, navigation performance timings, A+..F HTTP security headers, and tech-stack fingerprinting — with 100% local in-browser execution:
 
-- [**Chrome Web Store (In Review)**](https://chromewebstore.google.com/detail/lfdojnpiahjpjkmdiidndmebkmjkgcmj)
+- [**Install SiteScope Free on Chrome Web Store**](https://chromewebstore.google.com/detail/lfdojnpiahjpjkmdiidndmebkmjkgcmj)
 - [**SiteScope Pro — White-Label Agency License ($19 Lifetime on Gumroad)**](https://drixxpik.gumroad.com/l/sitescope-pro) — Unlocks unbranded HTML/PDF agency reports, CSV/JSON exports, and 50-run history deltas (up to 5 installs).
 - [**SiteScope Privacy Policy**](https://drix93.github.io/apify-mcp-servers/sitescope-privacy.html)
 
@@ -108,4 +108,5 @@ Prefer standard REST/JSON over MCP? Three lightweight edge APIs run on Cloudflar
 
 - **Stateless Streamable HTTP (`/mcp`):** Every server runs in Apify Standby mode with deterministic JSON-RPC responses and zero local runtime setup.
 - **Zero-TOCTOU SSRF Protection:** Every server uses `redirect: "manual"` with per-hop validation, resolves all A/AAAA records via `dns.lookup(..., { all: true })` (blocking loopback, RFC 1918, CGNAT `100.64.0.0/10`, link-local/metadata `169.254.169.254`, IPv4-mapped IPv6, and decimal/octal/hex obfuscated hosts), and pins the verified IP at the `undici` socket / `tls.connect` layer to prevent DNS rebinding.
+- **Trust Boundary (Public URLs Only):** All 8 MCP servers are stateless remote endpoints on Apify — only the URL/domain and query parameters you pass (plus the fetched public response) transit Apify's runtime, and nothing is persisted between calls. Use them for public websites, docs, OpenAPI specs, feeds, and public PDFs; keep internal/unreleased specs or private files on local stdio tooling (or use [SiteScope](#sitescope-chrome-extension-wcag-seo--security-auditor) for 100% local in-browser webpage audits).
 - **LLM Token Budgeting:** Docs and schema tools strip UI chrome and bound output payload size with `estimatedTokens` counters and cycle-safe `$ref` expansion.
