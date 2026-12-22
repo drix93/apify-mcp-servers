@@ -58,6 +58,8 @@ Use [`configs/claude-desktop-remote.json`](configs/claude-desktop-remote.json) (
 
 ## Per-Server Documentation & Official Registry Manifests
 
+> **Auth note:** Direct Standby `/mcp` URLs below require `Authorization: Bearer <APIFY_API_TOKEN>` (or `?token=...`). For browser OAuth login with no static token, use the [Quick Start bundle above](#quick-start-connect-all-8-servers-at-once).
+
 - [Website Speed, SEO & WCAG/AODA Auditor](servers/web-audit-mcp/README.md) — `https://drixxpik--web-audit-mcp.apify.actor/mcp` · [![Website Speed, SEO & WCAG/AODA Auditor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/web-audit-mcp) ([Registry JSON](servers/web-audit-mcp/server.json))
 - [Developer Docs & llms.txt Context Fetcher](servers/docs-to-llm-mcp/README.md) — `https://drixxpik--docs-to-llm-mcp.apify.actor/mcp` · [![Developer Docs & llms.txt Context Fetcher MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/docs-to-llm-mcp) ([Registry JSON](servers/docs-to-llm-mcp/server.json))
 - [OpenAPI, Swagger & API Contract Extractor](servers/api-schema-mcp/README.md) — `https://drixxpik--api-schema-mcp.apify.actor/mcp` · [![OpenAPI, Swagger & API Contract Extractor MCP connector](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.drix93/api-schema-mcp) ([Registry JSON](servers/api-schema-mcp/server.json))
